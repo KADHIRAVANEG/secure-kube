@@ -10,8 +10,8 @@ theme:
   name: material
   custom_dir: docs/overrides
   language: en
-  logo: assets/logo-transparent.svg
-  favicon: assets/logo-transparent.svg
+  logo: assets/logo.png
+  favicon: assets/logo.png
   font: false
   features:
     - navigation.tabs

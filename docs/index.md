@@ -27,7 +27,7 @@ hide:
     <div class="sk-admission"><span>Admission policies</span><div><b>PSA</b><b>CEL</b><b>Gatekeeper</b></div></div>
     <div class="sk-connector" aria-hidden="true"></div>
     <div class="sk-cluster">
-      <div class="sk-cluster-label"><img src="assets/logo-transparent.svg" width="34" height="34" alt=""><span>Kubernetes cluster<small>kind / securekube</small></span></div>
+      <div class="sk-cluster-label"><img src="assets/logo.png" width="34" height="34" alt=""><span>Kubernetes cluster<small>kind / securekube</small></span></div>
       <div class="sk-node-row"><span><i></i>Control plane</span><span><i></i>Worker</span><span><i></i>Worker</span></div>
       <div class="sk-cluster-baseline"><span>NetworkPolicy</span><span>Least-privilege RBAC</span></div>
     </div>
