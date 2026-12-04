@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Enterprise-Grade, CIS-Hardened Kubernetes Security Blueprint">
+        <meta name="description" content="A practical Kubernetes security lab. Explore admission policies, network isolation, runtime detection, and repeatable security tests.">
       
       
         <meta name="author" content="Kadhiravan E G">
@@ -24,7 +24,7 @@
         
       
       
-      <link rel="icon" href="../assets/logo.png">
+      <link rel="icon" href="../assets/logo-transparent.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
@@ -47,13 +47,9 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
+    
+      <link rel="stylesheet" href="../stylesheets/securekube.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -71,7 +67,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -92,11 +88,13 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="SecureKube" class="md-header__button md-logo" aria-label="SecureKube" data-md-component="logo">
       
-  <img src="../assets/logo.png" alt="logo">
+  <img src="../assets/logo-transparent.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -126,20 +124,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
@@ -201,21 +199,15 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    KADHIRAVANEG/secure-kube
+    GitHub repository
   </div>
 </a>
       </div>
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -254,7 +246,7 @@
           
   
   
-  Operations & Runbooks
+  Guides
 
         </a>
       </li>
@@ -274,7 +266,7 @@
           
   
   
-  Security Controls
+  Security
 
         </a>
       </li>
@@ -294,7 +286,7 @@
           
   
   
-  Multi-Cloud Deployment
+  Cloud
 
         </a>
       </li>
@@ -314,7 +306,7 @@
           
   
   
-  Project Governance
+  Project
 
         </a>
       </li>
@@ -325,7 +317,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -346,7 +344,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="SecureKube" class="md-nav__button md-logo" aria-label="SecureKube" data-md-component="logo">
       
-  <img src="../assets/logo.png" alt="logo">
+  <img src="../assets/logo-transparent.svg" alt="logo">
 
     </a>
     SecureKube
@@ -359,7 +357,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    KADHIRAVANEG/secure-kube
+    GitHub repository
   </div>
 </a>
     </div>
@@ -432,7 +430,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Project overview
   
 
     
@@ -460,7 +458,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & 7 Defense Layers
+    Architecture
   
 
     
@@ -516,7 +514,7 @@
   <span class="md-ellipsis">
     
   
-    Operations & Runbooks
+    Guides
   
 
     
@@ -532,7 +530,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Operations & Runbooks
+    Guides
   
 
           </label>
@@ -1123,7 +1121,7 @@
   <span class="md-ellipsis">
     
   
-    Active Threat Defense (Falco Talon)
+    Runtime response
   
 
     
@@ -1174,7 +1172,7 @@
   <span class="md-ellipsis">
     
   
-    Security Controls
+    Security
   
 
     
@@ -1190,7 +1188,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Security Controls
+    Security
   
 
           </label>
@@ -1266,7 +1264,7 @@
   <span class="md-ellipsis">
     
   
-    Supply-Chain Security (SLSA 3)
+    Images & supply chain
   
 
     
@@ -1317,7 +1315,7 @@
   <span class="md-ellipsis">
     
   
-    Multi-Cloud Deployment
+    Cloud
   
 
     
@@ -1333,7 +1331,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Multi-Cloud Deployment
+    Cloud
   
 
           </label>
@@ -1432,7 +1430,7 @@
   <span class="md-ellipsis">
     
   
-    Project Governance
+    Project
   
 
     
@@ -1448,7 +1446,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Project Governance
+    Project
   
 
           </label>
@@ -2245,7 +2243,7 @@
 <li>[x] Bind only to non-privileged ports (&gt; 1024)</li>
 </ul>
 <h3 id="reference-compliant-pod">Reference Compliant Pod<a class="headerlink" href="#reference-compliant-pod" title="Permanent link">&para;</a></h3>
-<p>See <a href="../examples/secure-app.yaml"><code>examples/secure-app.yaml</code></a> for a fully annotated production-grade template:</p>
+<p>See <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/examples/secure-app.yaml"><code>examples/secure-app.yaml</code></a> for a fully annotated production-grade template:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pod</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -2324,8 +2322,8 @@
 <h3 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Local Key Generation</strong>: A private/public Age keypair is generated locally (<code>~/.config/sops/age/keys.txt</code>).</li>
-<li><strong>Public Key Configuration</strong>: The public recipient is committed to <a href="../.sops.yaml"><code>.sops.yaml</code></a> targeting <code>.*\.enc\.ya?ml$</code>.</li>
-<li><strong>Encrypted in Git</strong>: Kubernetes Secret manifests (e.g., <a href="../gitops/secrets/database-credentials.enc.yaml"><code>gitops/secrets/database-credentials.enc.yaml</code></a>) are committed fully encrypted. Only keys and metadata remain plaintext; sensitive payload values are AES-256-GCM encrypted.</li>
+<li><strong>Public Key Configuration</strong>: The public recipient is committed to <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/.sops.yaml"><code>.sops.yaml</code></a> targeting <code>.*\.enc\.ya?ml$</code>.</li>
+<li><strong>Encrypted in Git</strong>: Kubernetes Secret manifests (e.g., <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/gitops/secrets/database-credentials.enc.yaml"><code>gitops/secrets/database-credentials.enc.yaml</code></a>) are committed fully encrypted. Only keys and metadata remain plaintext; sensitive payload values are AES-256-GCM encrypted.</li>
 <li><strong>On-the-Fly Application</strong>: Manifests are decrypted in-memory during application without writing plaintext to disk.</li>
 </ol>
 <h3 id="secrets-lifecycle-operations">Secrets Lifecycle Operations<a class="headerlink" href="#secrets-lifecycle-operations" title="Permanent link">&para;</a></h3>
@@ -2342,13 +2340,13 @@
 </span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>./scripts/secrets-tool.sh<span class="w"> </span>sync-key
 </span></code></pre></div>
 <h3 id="reference-pod-consuming-decrypted-secret">Reference Pod Consuming Decrypted Secret<a class="headerlink" href="#reference-pod-consuming-decrypted-secret" title="Permanent link">&para;</a></h3>
-<p>See <a href="../examples/secure-app-with-secret.yaml"><code>examples/secure-app-with-secret.yaml</code></a> for a hardened, admitted workload consuming database credentials via environment variables:</p>
+<p>See <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/examples/secure-app-with-secret.yaml"><code>examples/secure-app-with-secret.yaml</code></a> for a hardened, admitted workload consuming database credentials via environment variables:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>examples/secure-app-with-secret.yaml
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>kubectl<span class="w"> </span>logs<span class="w"> </span>-n<span class="w"> </span>default<span class="w"> </span>pod/secure-app-with-secret
 </span></code></pre></div>
 <hr />
 <h2 id="8-automated-security-assault-defense-simulator-make-attack">8. Automated Security Assault &amp; Defense Simulator (<code>make attack</code>)<a class="headerlink" href="#8-automated-security-assault-defense-simulator-make-attack" title="Permanent link">&para;</a></h2>
-<p>SecureKube provides an integrated offensive attack simulation suite (<a href="../scripts/simulate-attacks.sh"><code>scripts/simulate-attacks.sh</code></a>) to empirically verify that every defense layer actively repels real-world cyber threats.</p>
+<p>SecureKube provides an integrated offensive attack simulation suite (<a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/simulate-attacks.sh"><code>scripts/simulate-attacks.sh</code></a>) to empirically verify that every defense layer actively repels real-world cyber threats.</p>
 <h3 id="running-the-assault-suite">Running the Assault Suite<a class="headerlink" href="#running-the-assault-suite" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>make<span class="w"> </span>attack
 </span></code></pre></div>
@@ -2425,7 +2423,7 @@
 <p>The assault suite outputs a definitive defense score (100% resilience) and is suitable for CI/CD gates and red/blue team validation.</p>
 <hr />
 <h2 id="9-automated-workload-hardening-make-harden">9. Automated Workload Hardening (<code>make harden</code>)<a class="headerlink" href="#9-automated-workload-hardening-make-harden" title="Permanent link">&para;</a></h2>
-<p>Developers often struggle with the 12+ required securityContext and resource fields required by Gatekeeper and Pod Security Standards. SecureKube includes <a href="../scripts/harden-manifest.py"><code>scripts/harden-manifest.py</code></a>, an automated AST-based manifest transformer:</p>
+<p>Developers often struggle with the 12+ required securityContext and resource fields required by Gatekeeper and Pod Security Standards. SecureKube includes <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/harden-manifest.py"><code>scripts/harden-manifest.py</code></a>, an automated AST-based manifest transformer:</p>
 <h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Preview hardened manifest in stdout</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>make<span class="w"> </span>harden<span class="w"> </span><span class="nv">FILE</span><span class="o">=</span>my-insecure-pod.yaml
@@ -2447,7 +2445,7 @@
 <hr />
 <h2 id="10-native-in-tree-cel-admission-policies-validatingadmissionpolicy">10. Native In-Tree CEL Admission Policies (<code>ValidatingAdmissionPolicy</code>)<a class="headerlink" href="#10-native-in-tree-cel-admission-policies-validatingadmissionpolicy" title="Permanent link">&para;</a></h2>
 <p>Starting in Kubernetes 1.30, admission control can be executed in-process inside <code>kube-apiserver</code> using Common Expression Language (CEL), bypassing webhook latencies (50–200ms) and avoiding webhook failure deadlocks.</p>
-<p>SecureKube deploys 8 native CEL policies located in <a href="../kustomize/base/vap/"><code>kustomize/base/vap/</code></a>:
+<p>SecureKube deploys 8 native CEL policies located in <a href="https://github.com/KADHIRAVANEG/secure-kube/tree/main/kustomize/base/vap"><code>kustomize/base/vap/</code></a>:
 1. <code>vap-no-privileged</code>: Prohibits <code>securityContext.privileged: true</code>.
 2. <code>vap-no-root</code>: Enforces <code>runAsNonRoot: true</code> or non-zero <code>runAsUser</code>.
 3. <code>vap-readonly-rootfs</code>: Enforces <code>readOnlyRootFilesystem: true</code>.
@@ -2465,7 +2463,7 @@
 </span></code></pre></div>
 <hr />
 <h2 id="11-networkpolicy-auto-discovery-generator-make-generate-network-policy">11. NetworkPolicy Auto-Discovery / Generator (<code>make generate-network-policy</code>)<a class="headerlink" href="#11-networkpolicy-auto-discovery-generator-make-generate-network-policy" title="Permanent link">&para;</a></h2>
-<p>Debugging silent packet drops in zero-trust environments can stall developer velocity. SecureKube includes <a href="../scripts/generate-network-policy.sh"><code>scripts/generate-network-policy.sh</code></a> to auto-generate minimal least-privilege egress and ingress rules.</p>
+<p>Debugging silent packet drops in zero-trust environments can stall developer velocity. SecureKube includes <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/generate-network-policy.sh"><code>scripts/generate-network-policy.sh</code></a> to auto-generate minimal least-privilege egress and ingress rules.</p>
 <h3 id="usage_1">Usage<a class="headerlink" href="#usage_1" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Discover live ports and generate NetworkPolicy for a pod</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>make<span class="w"> </span>generate-network-policy<span class="w"> </span><span class="nv">POD</span><span class="o">=</span>my-app<span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>default
@@ -2482,7 +2480,7 @@
 <h3 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Runs with hardened non-root container specs (<code>helm/external-secrets-values.yaml</code>).</li>
-<li>Configures <code>ClusterSecretStore</code> (<a href="../gitops/secrets/eso/cluster-secret-store.yaml"><code>gitops/secrets/eso/cluster-secret-store.yaml</code></a>).</li>
+<li>Configures <code>ClusterSecretStore</code> (<a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/gitops/secrets/eso/cluster-secret-store.yaml"><code>gitops/secrets/eso/cluster-secret-store.yaml</code></a>).</li>
 <li>Local environments use the built-in <code>fake</code> provider for zero-cost, zero-dependency testing.</li>
 <li>Includes pre-configured production blocks for Vault, AWS Secrets Manager, and GCP Secret Manager.</li>
 </ul>
@@ -2556,6 +2554,46 @@
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../architecture/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../active-defense/" class="md-footer__link md-footer__link--next" aria-label="Next: Runtime response">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Runtime response
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
@@ -2564,6 +2602,19 @@
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
       Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/KADHIRAVANEG/secure-kube" target="_blank" rel="noopener" title="SecureKube on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
 </div>
@@ -2581,10 +2632,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/securekube.js"></script>
       
     
   </body>

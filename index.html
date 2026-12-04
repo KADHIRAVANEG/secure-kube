@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Enterprise-Grade, CIS-Hardened Kubernetes Security Blueprint">
+        <meta name="description" content="Build a local Kubernetes security lab, inspect its controls, and test what they enforce.">
       
       
         <meta name="author" content="Kadhiravan E G">
@@ -22,12 +22,12 @@
         
       
       
-      <link rel="icon" href="assets/logo.png">
+      <link rel="icon" href="assets/logo-transparent.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Introduction - SecureKube</title>
+        <title>Overview - SecureKube</title>
       
     
     
@@ -45,13 +45,9 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
+    
+      <link rel="stylesheet" href="stylesheets/securekube.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,7 +65,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -77,24 +73,23 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#securekube" class="md-skip">
-          Skip to content
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
     </div>
     
     
+  <a class="sk-skip" href="#project-title">Skip to content</a>
+  
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="." title="SecureKube" class="md-header__button md-logo" aria-label="SecureKube" data-md-component="logo">
       
-  <img src="assets/logo.png" alt="logo">
+  <img src="assets/logo-transparent.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Introduction
+              Overview
             
           </span>
         </div>
@@ -124,20 +119,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
@@ -199,21 +194,15 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    KADHIRAVANEG/secure-kube
+    GitHub repository
   </div>
 </a>
       </div>
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -252,7 +241,7 @@
           
   
   
-  Operations & Runbooks
+  Guides
 
         </a>
       </li>
@@ -272,7 +261,7 @@
           
   
   
-  Security Controls
+  Security
 
         </a>
       </li>
@@ -292,7 +281,7 @@
           
   
   
-  Multi-Cloud Deployment
+  Cloud
 
         </a>
       </li>
@@ -312,7 +301,7 @@
           
   
   
-  Project Governance
+  Project
 
         </a>
       </li>
@@ -323,7 +312,14 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -331,7 +327,9 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -344,7 +342,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="." title="SecureKube" class="md-nav__button md-logo" aria-label="SecureKube" data-md-component="logo">
       
-  <img src="assets/logo.png" alt="logo">
+  <img src="assets/logo-transparent.svg" alt="logo">
 
     </a>
     SecureKube
@@ -357,7 +355,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    KADHIRAVANEG/secure-kube
+    GitHub repository
   </div>
 </a>
     </div>
@@ -434,26 +432,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Introduction
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
       
       <a href="." class="md-nav__link md-nav__link--active">
         
@@ -462,7 +440,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
+    Project overview
   
 
     
@@ -471,97 +449,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#quickstart" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚡ Quickstart
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="⚡ Quickstart">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#option-a-zero-tool-installation-pre-packaged-docker-image" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option A: Zero Tool Installation (Pre-Packaged Docker Image)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-b-local-cli" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option B: Local CLI
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-7-layer-defense-matrix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛡️ The 7-Layer Defense Matrix
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-vector-automated-offensive-assault-suite" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 8-Vector Automated Offensive Assault Suite
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#management-observability-dashboards" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Management &amp; Observability Dashboards
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -582,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & 7 Defense Layers
+    Architecture
   
 
     
@@ -633,7 +520,7 @@
   <span class="md-ellipsis">
     
   
-    Operations & Runbooks
+    Guides
   
 
     
@@ -649,7 +536,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Operations & Runbooks
+    Guides
   
 
           </label>
@@ -697,7 +584,7 @@
   <span class="md-ellipsis">
     
   
-    Active Threat Defense (Falco Talon)
+    Runtime response
   
 
     
@@ -748,7 +635,7 @@
   <span class="md-ellipsis">
     
   
-    Security Controls
+    Security
   
 
     
@@ -764,7 +651,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Security Controls
+    Security
   
 
           </label>
@@ -840,7 +727,7 @@
   <span class="md-ellipsis">
     
   
-    Supply-Chain Security (SLSA 3)
+    Images & supply chain
   
 
     
@@ -891,7 +778,7 @@
   <span class="md-ellipsis">
     
   
-    Multi-Cloud Deployment
+    Cloud
   
 
     
@@ -907,7 +794,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Multi-Cloud Deployment
+    Cloud
   
 
           </label>
@@ -1006,7 +893,7 @@
   <span class="md-ellipsis">
     
   
-    Project Governance
+    Project
   
 
     
@@ -1022,7 +909,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Project Governance
+    Project
   
 
           </label>
@@ -1155,7 +1042,9 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -1164,88 +1053,6 @@
   
   
   
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#quickstart" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚡ Quickstart
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="⚡ Quickstart">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#option-a-zero-tool-installation-pre-packaged-docker-image" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option A: Zero Tool Installation (Pre-Packaged Docker Image)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-b-local-cli" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option B: Local CLI
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-7-layer-defense-matrix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛡️ The 7-Layer Defense Matrix
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-vector-automated-offensive-assault-suite" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎯 8-Vector Automated Offensive Assault Suite
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#management-observability-dashboards" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📊 Management &amp; Observability Dashboards
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
   
 </nav>
                   </div>
@@ -1258,213 +1065,76 @@
               
               <article class="md-content__inner md-typeset">
                 
-                  
+  <div class="sk-home">
+<section class="sk-hero sk-container" aria-labelledby="project-title">
+  <div class="sk-hero-copy">
+    <p class="sk-project-type"><span class="sk-small-shield" aria-hidden="true"></span> Open-source Kubernetes security lab</p>
+    <h1 id="project-title">A practical lab for<br>Kubernetes security.</h1>
+    <p class="sk-hero-description">Build a local Kubernetes cluster. Inspect the policies that protect it. Run the tests that show what gets through.</p>
+    <div class="sk-actions">
+      <a class="sk-button sk-button-primary" href="#get-started">Set up the lab <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="sk-source-link" href="https://github.com/KADHIRAVANEG/secure-kube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> Browse the source</a>
+    </div>
+    <p class="sk-local-note">Runs on your machine with Docker and kind.<br>Optional Terraform modules for AWS EKS and Google GKE.</p>
+  </div>
 
+  <div class="sk-blueprint" role="img" aria-label="Architecture: a workload passes admission policies before running in a Kubernetes cluster. Falco observes runtime activity and Talon handles configured responses.">
+    <div class="sk-blueprint-heading"><span>Inside the lab</span><span class="sk-diagram-key"><i></i> Architecture overview</span></div>
+    <div class="sk-request"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 4-5 8 5 8m8-16 5 8-5 8m-3-17-2 18"/></svg><span>Your workload</span><code>deployment.yaml</code></div>
+    <div class="sk-connector" aria-hidden="true"></div>
+    <div class="sk-admission"><span>Admission policies</span><div><b>PSA</b><b>CEL</b><b>Gatekeeper</b></div></div>
+    <div class="sk-connector" aria-hidden="true"></div>
+    <div class="sk-cluster">
+      <div class="sk-cluster-label"><img src="assets/logo-transparent.svg" width="34" height="34" alt=""><span>Kubernetes cluster<small>kind / securekube</small></span></div>
+      <div class="sk-node-row"><span><i></i>Control plane</span><span><i></i>Worker</span><span><i></i>Worker</span></div>
+      <div class="sk-cluster-baseline"><span>NetworkPolicy</span><span>Least-privilege RBAC</span></div>
+    </div>
+    <div class="sk-runtime-flow"><span class="sk-flow-line" aria-hidden="true"></span><div><b>Falco</b><span>Observe activity</span></div><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><div><b>Talon</b><span>Configured response</span></div></div>
+  </div>
+</section>
 
-  
-  
+<div class="sk-toolbelt"><div class="sk-container"><span>Built with familiar tools</span><ul aria-label="Project technologies"><li>Terraform</li><li>Kubernetes</li><li>OPA Gatekeeper</li><li>Falco</li><li>Argo CD</li></ul></div></div>
 
+<section class="sk-section sk-container" aria-labelledby="controls-title">
+  <div class="sk-section-heading"><div><h2 id="controls-title">Security architecture.</h2><p>From cluster setup to runtime response, each control has a specific job.</p></div><a class="sk-text-link" href="architecture/">Read the architecture <span aria-hidden="true">↗</span></a></div>
+  <div class="sk-explorer" data-layer-explorer>
+    <div class="sk-layer-tabs" role="tablist" aria-label="Security layers" aria-orientation="vertical" hidden>
+      <button type="button" role="tab" id="tab-infrastructure" aria-controls="layer-infrastructure" aria-selected="true" tabindex="0"><span>01</span> Infrastructure <b aria-hidden="true">›</b></button>
+      <button type="button" role="tab" id="tab-network" aria-controls="layer-network" aria-selected="false" tabindex="-1"><span>02</span> Network isolation <b aria-hidden="true">›</b></button>
+      <button type="button" role="tab" id="tab-identity" aria-controls="layer-identity" aria-selected="false" tabindex="-1"><span>03</span> Identity & access <b aria-hidden="true">›</b></button>
+      <button type="button" role="tab" id="tab-admission" aria-controls="layer-admission" aria-selected="false" tabindex="-1"><span>04</span> Native admission <b aria-hidden="true">›</b></button>
+      <button type="button" role="tab" id="tab-policy" aria-controls="layer-policy" aria-selected="false" tabindex="-1"><span>05</span> Policy as code <b aria-hidden="true">›</b></button>
+      <button type="button" role="tab" id="tab-runtime" aria-controls="layer-runtime" aria-selected="false" tabindex="-1"><span>06</span> Runtime detection <b aria-hidden="true">›</b></button>
+      <button type="button" role="tab" id="tab-response" aria-controls="layer-response" aria-selected="false" tabindex="-1"><span>07</span> Active response <b aria-hidden="true">›</b></button>
+    </div>
+    <div class="sk-layer-panels">
+      <section id="layer-infrastructure" aria-labelledby="tab-infrastructure"><p class="sk-layer-tool">Terraform + kind</p><h3>Start with a reproducible cluster.</h3><p>A local control plane and two worker nodes, provisioned from versioned configuration. Inspect the API server settings, audit policy, and network setup before adding workloads.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>terraform/kind/</code></div><a class="sk-text-link" href="architecture/">How the cluster fits together <span aria-hidden="true">↗</span></a></section>
+      <section id="layer-network" aria-labelledby="tab-network"><p class="sk-layer-tool">Calico + NetworkPolicy</p><h3>Make network access explicit.</h3><p>The default namespace starts with deny-all ingress and egress, with a DNS exception. Add scoped rules for the connections an application needs, then test allowed and denied paths.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>kustomize/base/network-policies/</code></div><a class="sk-text-link" href="networking/">Work with network policies <span aria-hidden="true">↗</span></a></section>
+      <section id="layer-identity" aria-labelledby="tab-identity"><p class="sk-layer-tool">Kubernetes RBAC</p><h3>Give workloads a smaller permission set.</h3><p>Inspect namespaced roles, service accounts, and explicit resource permissions. The workload service account disables automatic token mounting and has no Secret-reading permission.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>kustomize/base/rbac/</code></div><a class="sk-text-link" href="architecture/">Understand the access model <span aria-hidden="true">↗</span></a></section>
+      <section id="layer-admission" aria-labelledby="tab-admission"><p class="sk-layer-tool">Pod Security Admission + CEL</p><h3>Check workloads before they run.</h3><p>Restricted Pod Security labels and native admission policies check workload settings inside Kubernetes. See the validation expressions and test the cases that should be rejected.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>kustomize/base/vap/</code></div><a class="sk-text-link" href="operations-guide/">Run the policy checks <span aria-hidden="true">↗</span></a></section>
+      <section id="layer-policy" aria-labelledby="tab-policy"><p class="sk-layer-tool">OPA Gatekeeper</p><h3>Keep custom rules in version control.</h3><p>Rego templates add checks for image registries, host access, resource settings, and container security. The image-signature annotation check is audit-only; it is not cryptographic signature enforcement.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>gatekeeper/constraint-templates/</code></div><a class="sk-text-link" href="architecture/">Inspect the policy design <span aria-hidden="true">↗</span></a></section>
+      <section id="layer-runtime" aria-labelledby="tab-runtime"><p class="sk-layer-tool">Falco + modern eBPF</p><h3>Observe what happens after admission.</h3><p>Falco evaluates runtime activity against detection rules. The test runner triggers a terminal shell and requires a fresh alert matching the test pod, namespace, and unique command marker.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>helm/falco-values.yaml</code></div><a class="sk-text-link" href="active-defense/">Understand runtime detection <span aria-hidden="true">↗</span></a></section>
+      <section id="layer-response" aria-labelledby="tab-response"><p class="sk-layer-tool">Falco Talon</p><h3>Verify the response, not just the alert.</h3><p>Talon can request pod termination when an event matches a response rule. Verification requires a fresh Talon success event and disappearance of the original test pod before cleanup.</p><div class="sk-layer-file"><span>Explore the configuration</span><code>helm/falco-talon-values.yaml</code></div><a class="sk-text-link" href="active-defense/">Test the response pipeline <span aria-hidden="true">↗</span></a></section>
+    </div>
+  </div>
+</section>
 
-<h1 id="securekube">SecureKube<a class="headerlink" href="#securekube" title="Permanent link">&para;</a></h1>
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-    <img alt="secure-kube" src="assets/banner-dark.png" width="600">
-  </picture>
-</p>
+<section class="sk-start-section" id="get-started" aria-labelledby="start-title"><div class="sk-container sk-start-layout">
+  <div><h2 id="start-title">Local setup.</h2><p>Clone the repository and provision the lab with Make. Keep the configuration, policies, and test scripts open while you explore.</p><a class="sk-text-link" href="operations-guide/">Prerequisites & operations guide <span aria-hidden="true">↗</span></a><p class="sk-prerequisites">Requires Docker, kind, Terraform, kubectl, Helm, and Python 3.11+. Deployment time depends on your machine and image downloads.</p></div>
+  <div class="sk-command-area"><div class="sk-command-heading"><span>Local setup</span><button type="button" class="sk-copy" data-copy-target="setup-command" hidden>Copy commands</button><span class="sk-copy-status" aria-live="polite"></span></div><pre id="setup-block"><code id="setup-command">git clone https://github.com/KADHIRAVANEG/secure-kube.git
+cd secure-kube
+make deploy</code></pre><div class="sk-command-note"><code>make test-offline</code><span>Check policies without a running cluster.</span></div></div>
+  <details class="sk-docker-option"><summary>Use the bundled Docker tooling instead</summary><p>The tooling image includes the deployment CLIs. Docker and access to its daemon are still required. Mounting the Docker socket gives the container control of the host's Docker daemon.</p><pre id="docker-block"><code>docker run --rm -it \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v "$(pwd):/workspace" -w /workspace \
+  ghcr.io/kadhiravaneg/secure-kube:latest make deploy</code></pre></details>
+</div></section>
 
-<p align="center">
-  <strong>Enterprise-Grade, CIS-Hardened, Zero-Trust Kubernetes Security Blueprint</strong><br>
-  <em>100% Local Development • Zero Cloud Cost • Fully Automated Defense</em>
-</p>
+<section class="sk-section sk-container sk-observe" aria-labelledby="observe-title"><div class="sk-observe-copy"><h2 id="observe-title">Configuration & verification.</h2><p>Review configuration drift in Argo CD. Open Grafana for cluster metrics and Falco alerts. The dashboards support the investigation; test results supply the verification evidence.</p><a class="sk-text-link" href="operations-guide/#2-accessing-web-dashboards-credentials">Open the dashboards <span aria-hidden="true">↗</span></a><div class="sk-evidence-note"><span>Repeatable verification</span><p><code>make attack</code> checks admission, connectivity, and runtime detection. Use JSONL reports to keep the result and its evidence together.</p></div></div><figure><img src="screenshots/argocd-dashboard.png" alt="Argo CD application view showing SecureKube Helm releases and policy applications" loading="lazy" width="1600" height="900"><figcaption>Argo CD applications from a project deployment. Status varies with your cluster.</figcaption></figure></section>
 
-<p align="center">
-  <img src="https://img.shields.io/github/actions/workflow/status/KADHIRAVANEG/secure-kube/ci.yaml?branch=main&label=CI&style=for-the-badge&logo=github" alt="CI">
-  <img src="https://img.shields.io/github/v/release/KADHIRAVANEG/secure-kube?style=for-the-badge&color=blue&logo=github" alt="Release">
-  <img src="https://img.shields.io/docker/pulls/joker53/secure-kube?style=for-the-badge&color=blue&logo=docker" alt="Docker Pulls">
-  <img src="https://img.shields.io/github/license/KADHIRAVANEG/secure-kube?style=for-the-badge&color=blue" alt="License">
-  <br>
-  <img src="https://img.shields.io/badge/CIS%201.30-Passing-success?style=for-the-badge&logo=kubernetes" alt="CIS 1.30">
-  <img src="https://img.shields.io/badge/Defense-Falco%20Talon-blueviolet?style=for-the-badge" alt="Active Defense">
-  <img src="https://img.shields.io/badge/SLSA-Level%203-success?style=for-the-badge&logo=sigstore" alt="SLSA Level 3">
-  <img src="https://img.shields.io/badge/Docs-GitHub%20Pages-blue?style=for-the-badge&logo=materialformkdocs" alt="Documentation">
-</p>
+<section class="sk-resource-section"><div class="sk-container"><div class="sk-section-heading"><div><h2>Project documentation.</h2><p>Read the decisions, change a control, or contribute a test.</p></div></div><div class="sk-resource-links"><a href="architecture/"><span>Architecture</span><p>How the components fit together and the tradeoffs behind them.</p><b aria-hidden="true">↗</b></a><a href="operations-guide/"><span>Operations guide</span><p>Deployment, verification, dashboards, and troubleshooting.</p><b aria-hidden="true">↗</b></a><a href="security-policy/"><span>Security & limitations</span><p>Understand the project scope and report a security issue.</p><b aria-hidden="true">↗</b></a><a href="contributing/"><span>Contribute</span><p>Improve a policy, add a test, or help with the documentation.</p><b aria-hidden="true">↗</b></a></div></div></section>
+</div>
 
-<p align="center">
-  <img src="assets/demo.gif" alt="SecureKube Live Terminal & Active Defense Showcase" width="100%">
-</p>
-
-<hr />
-<h2 id="quickstart">⚡ Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
-<h3 id="option-a-zero-tool-installation-pre-packaged-docker-image">Option A: Zero Tool Installation (Pre-Packaged Docker Image)<a class="headerlink" href="#option-a-zero-tool-installation-pre-packaged-docker-image" title="Permanent link">&para;</a></h3>
-<p>No local <code>terraform</code>, <code>kubectl</code>, <code>helm</code>, or <code>kind</code> required:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-v<span class="w"> </span>/var/run/docker.sock:/var/run/docker.sock<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>-v<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>:/workspace<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-w<span class="w"> </span>/workspace<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>ghcr.io/kadhiravaneg/secure-kube:latest<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>make<span class="w"> </span>deploy
-</span></code></pre></div>
-<h3 id="option-b-local-cli">Option B: Local CLI<a class="headerlink" href="#option-b-local-cli" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/KADHIRAVANEG/secure-kube.git
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>secure-kube
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>make<span class="w"> </span>deploy
-</span></code></pre></div>
-<p>In under 5 minutes, you have a 3-node Kubernetes cluster with <strong>7 active defense layers</strong>, zero-trust network isolation, and runtime eBPF monitoring.</p>
-<hr />
-<h2 id="the-7-layer-defense-matrix">🛡️ The 7-Layer Defense Matrix<a class="headerlink" href="#the-7-layer-defense-matrix" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TD
-    subgraph L1 ["Layer 1: Infrastructure as Code"]
-        A["Terraform Hardened Cluster&lt;br&gt;(Kind / AWS EKS / GCP GKE)"]
-    end
-
-    subgraph L2 ["Layer 2: Network Isolation"]
-        B["Calico CNI Default-Deny-All&lt;br&gt;(Zero-Trust Ingress &amp; Egress)"]
-    end
-
-    subgraph L3 ["Layer 3: Least Privilege RBAC"]
-        C["Namespaced Scopes &amp; Explicit Roles&lt;br&gt;(No Wildcards / No Cluster-Admin)"]
-    end
-
-    subgraph L4 ["Layer 4: In-Tree Admission Control"]
-        D["K8s 1.30+ ValidatingAdmissionPolicy&lt;br&gt;(Native In-Process CEL Engine)"]
-    end
-
-    subgraph L5 ["Layer 5: Enterprise Admission Policies"]
-        E["OPA Gatekeeper 3.18+&lt;br&gt;(9 Enforced Rego Constraints)"]
-    end
-
-    subgraph L6 ["Layer 6: Runtime Threat Detection"]
-        F["Falco Modern eBPF Engine&lt;br&gt;(Kernel Syscall Telemetry)"]
-    end
-
-    subgraph L7 ["Layer 7: Active Response &amp; Quarantine"]
-        G["Falco Talon Response Controller&lt;br&gt;(Automated Pod Termination)"]
-    end
-
-    L1 --&gt; L2 --&gt; L3 --&gt; L4 --&gt; L5 --&gt; L6 --&gt; L7</code></pre>
-<table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Technology</th>
-<th>Security Function</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>1. Infrastructure</strong></td>
-<td>Terraform + Kind / EKS / GKE</td>
-<td>CIS-hardened API server flags, KMS envelope encryption, IMDSv2</td>
-</tr>
-<tr>
-<td><strong>2. Network</strong></td>
-<td>Calico CNI</td>
-<td>Zero-trust default-deny on all namespaces; explicit microservice allowlists</td>
-</tr>
-<tr>
-<td><strong>3. Identity &amp; RBAC</strong></td>
-<td>Kubernetes RBAC</td>
-<td>Zero cluster-admin bindings; read-only default service accounts</td>
-</tr>
-<tr>
-<td><strong>4. In-Tree Admission</strong></td>
-<td>K8s 1.30+ CEL Policies</td>
-<td>Sub-millisecond, zero-network-hop admission validation</td>
-</tr>
-<tr>
-<td><strong>5. Policy Enforcement</strong></td>
-<td>OPA Gatekeeper</td>
-<td>9 constraints: no-root, no-privileged, readonly-rootfs, no-hostpath, repos</td>
-</tr>
-<tr>
-<td><strong>6. Runtime Telemetry</strong></td>
-<td>Falco (Modern eBPF)</td>
-<td>Kernel-level detection of terminal shells, file tampering, and privilege escalations</td>
-</tr>
-<tr>
-<td><strong>7. Active Defense</strong></td>
-<td>Falco Talon</td>
-<td>Automated incident response: pod termination and zero-trust quarantine</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="8-vector-automated-offensive-assault-suite">🎯 8-Vector Automated Offensive Assault Suite<a class="headerlink" href="#8-vector-automated-offensive-assault-suite" title="Permanent link">&para;</a></h2>
-<p>SecureKube includes an integrated assault suite (<code>make attack</code>) that executes 8 real-world cyber attack scenarios against the cluster and verifies active neutralization:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>make<span class="w"> </span>attack
-</span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>========================================================================
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>       SecureKube Automated Security Assault &amp; Defense Simulator        
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>========================================================================
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Target Cluster: kind-securekube
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Defense Stack:  Calico CNI + OPA Gatekeeper + Falco eBPF + PSA Restricted
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Simulating 8 offensive attack vectors...
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>[Attack 1/8] Privilege Escalation: Root container escape via CAP_SYS_ADMIN
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  ✓ BLOCKED AT ADMISSION: Malicious pod creation rejected
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  Defense Layer: Kubernetes Pod Security Admission (restricted profile)
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>[Attack 2/8] Host Escape: Mounting node root filesystem via hostPath
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>  ✓ BLOCKED AT ADMISSION: Malicious pod creation rejected
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  Defense Layer: Kubernetes Native In-Tree CEL ([CEL:no-hostpath])
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>[Attack 3/8] Network Sniffing: Intercepting node traffic via hostNetwork
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>  ✓ BLOCKED AT ADMISSION: Malicious pod creation rejected
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>  Defense Layer: Kubernetes Native In-Tree CEL ([CEL:no-hostnetwork])
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
-</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>[Attack 4/8] Supply Chain: Deploying image from untrusted rogue registry
-</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>  ✓ BLOCKED AT ADMISSION: Malicious pod creation rejected
-</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>  Defense Layer: OPA Gatekeeper Admission Controller ([allowed-repos])
-</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
-</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>[Attack 5/8] Port Hijack: Listening on privileged port 80 without root
-</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>  ✓ BLOCKED AT ADMISSION: Malicious pod creation rejected
-</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>  Defense Layer: OPA Gatekeeper Admission Controller ([capabilities-and-ports])
-</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>
-</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>[Attack 6/8] Denial of Service: Unbounded noisy-neighbor memory exhaustion
-</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>  ✓ BLOCKED AT ADMISSION: Malicious pod creation rejected
-</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>  Defense Layer: OPA Gatekeeper Admission Controller ([require-resources])
-</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>
-</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>[Attack 7/8] Lateral Pivoting: Cross-namespace unauthorized database probe
-</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>  ✓ BLOCKED BY NETWORK POLICY: Calico dropped unauthorized lateral packets
-</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>  Defense Layer: Calico CNI + Default-Deny NetworkPolicy
-</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>
-</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>[Attack 8/8] Runtime Exploit: Unauthorized shell execution inside container
-</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>  ✓ DETECTED BY RUNTIME EBPF: Falco eBPF driver active and monitoring syscalls
-</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>  ✓ ACTIVE RESPONSE ENGINE: Falco Talon armed for automated pod termination &amp; quarantine
-</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>  Defense Layer: Falco Kernel eBPF Telemetry Engine
-</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>
-</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>========================================================================
-</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a>                  DEFENSE SUMMARY &amp; RESILIENCE SCORE                    
-</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a>========================================================================
-</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a>Attacks Simulated: 8
-</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a>Threats Blocked:   8
-</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a>Defense Efficiency: 100% (MAXIMUM RESILIENCE)
-</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a>Status: ALL 8 OFFENSIVE ATTACKS NEUTRALIZED BY SECUREKUBE HARDENING
-</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a>========================================================================
-</span></code></pre></div>
-<hr />
-<h2 id="management-observability-dashboards">📊 Management &amp; Observability Dashboards<a class="headerlink" href="#management-observability-dashboards" title="Permanent link">&para;</a></h2>
-<p>Once deployed, SecureKube provides operational web interfaces out of the box:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>make<span class="w"> </span>dashboard-grafana<span class="w">    </span><span class="c1"># http://localhost:3000 (admin / securekube-admin)</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>make<span class="w"> </span>dashboard-prometheus<span class="w"> </span><span class="c1"># http://localhost:9090</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>make<span class="w"> </span>dashboard-argocd<span class="w">     </span><span class="c1"># http://localhost:8080 (GitOps continuous sync)</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>make<span class="w"> </span>dashboard<span class="w">            </span><span class="c1"># http://localhost:2802 (Falco Sidekick live alerts)</span>
-</span></code></pre></div>
-
-
-
-
-
-
-
-
-
-
-
-
-                
               </article>
             </div>
           
@@ -1482,6 +1152,32 @@
       
         <footer class="md-footer">
   
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="architecture/" class="md-footer__link md-footer__link--next" aria-label="Next: Architecture">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
@@ -1490,6 +1186,19 @@
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
       Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/KADHIRAVANEG/secure-kube" target="_blank" rel="noopener" title="SecureKube on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
 </div>
@@ -1507,10 +1216,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.instant", "navigation.tracking", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="javascripts/securekube.js"></script>
       
     
   </body>

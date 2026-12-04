@@ -1,0 +1,10 @@
+{% extends "main.html" %}
+
+{% block header %}
+  <a class="sk-skip" href="#project-title">Skip to content</a>
+  {{ super() }}
+{% endblock %}
+
+{% block content %}
+  {{ page.content }}
+{% endblock %}
