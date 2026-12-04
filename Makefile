@@ -5,9 +5,10 @@ export
         attack test-active-defense verify-sbom docs-serve docs-build secrets-init secrets-encrypt secrets-apply harden generate-network-policy vap secrets-eso \
         cloud-eks cloud-gke \
         status logs clean-logs dashboard dashboard-argocd dashboard-grafana dashboard-prometheus sync-policies sync-rbac \
-        sync-gatekeeper sync-pod-security sync-helm-apps sync-all clean help
+        sync-gatekeeper sync-pod-security sync-helm-apps sync-all clean help test-probes
 
 CLUSTER_NAME  ?= securekube
+SECUREKUBE_RESULTS_FILE ?= $(REPORT)
 TF_VAR_cluster_name         = $(strip $(CLUSTER_NAME))
 TF_VAR_enable_network_policy_cni = $(strip $(ENABLE_CALICO))
 export TF_VAR_cluster_name TF_VAR_enable_network_policy_cni
@@ -160,7 +161,10 @@ lint: ## Run static analysis (shellcheck, terraform fmt, YAML validation)
 	python3 -c "import yaml, glob; yaml.add_multi_constructor('tag:yaml.org,2002:python/', lambda loader, suffix, node: None, Loader=yaml.SafeLoader); [list(yaml.safe_load_all(open(f))) for f in glob.glob('**/*.yaml', recursive=True) + glob.glob('**/*.yml', recursive=True)]"
 	@echo "✓ All static linting checks passed!"
 
-test-offline: ## Run offline Gatekeeper policy validation via gator
+test-probes: ## Run security probe regression tests without a cluster
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_security_probes.py' -v
+
+test-offline: test-probes ## Run offline Gatekeeper policy validation via gator
 	./scripts/test-offline.sh
 
 test: ## Step 6: Test policies (negative + positive)
@@ -169,7 +173,7 @@ test: ## Step 6: Test policies (negative + positive)
 attack: ## Simulate 8 real-world cyber attacks and verify defense
 	./scripts/simulate-attacks.sh
 
-test-active-defense: ## Verify Falco + Talon active runtime pod termination & quarantine
+test-active-defense: ## Verify Falco alert, Talon action and original pod deletion
 	./scripts/test-active-defense.sh
 
 verify-sbom: ## Verify container image signature and SLSA Level 3 SPDX SBOM (usage: make verify-sbom [IMAGE=...])

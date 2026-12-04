@@ -1,0 +1,6 @@
+IBM Plex fonts, unmodified WOFF2 files from the IBM Plex repository.
+https://github.com/IBM/plex/tree/master/packages/plex-sans/fonts/complete/woff2
+https://github.com/IBM/plex/tree/master/packages/plex-mono/fonts/complete/woff2
+Sans: Regular (400), Medium (500), SemiBold (600). Mono: Regular (400).
+Copyright IBM Corp. Licensed under the SIL Open Font License 1.1.
+See the accompanying OFL license files.

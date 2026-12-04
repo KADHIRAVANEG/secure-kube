@@ -217,6 +217,51 @@ make destroy              # tear down everything
 
 ### Try the example workloads yourself
 
+`make attack` verifies network isolation using a temporary HTTP receiver and two
+clients in `default`. An explicitly allowed client must receive the receiver's
+unique response before and after three denied-client attempts. Unexpected success,
+connection refusal, application errors, failed commands, and unhealthy workloads
+fail the check. Repeated timeouts with healthy positive controls are evidence
+consistent with policy isolation; the test does not collect packet-drop telemetry.
+
+The runtime check starts a temporary pod, executes a terminal shell with a unique
+marker, and waits for a fresh JSON Falco `Terminal shell in container` event matching
+the pod, namespace, and command. A running Falco pod alone cannot pass. This checks
+detection, not Talon remediation. Falco must be ready on the probe's node, emit JSON
+events to its container logs, and include Kubernetes metadata and `proc.cmdline`.
+See Falco's [default rule](https://falco.org/docs/reference/rules/default-rules/)
+and [JSON output fields](https://falco.org/docs/concepts/outputs/channels/).
+
+Both checks clean up their own temporary resources. They require permission to
+create pods and network policies, exec into probe pods, and read Falco logs. The
+network check requires an existing namespace-wide default-deny egress policy.
+The probe runner requires Python 3.11 or newer on the host. Probe pods use
+`docker.io/library/python:3.13-alpine`, which must be pullable by
+the cluster and allowed by its admission policies. Run `make test-probes` for the
+regression tests without a cluster; these also run as part of `make test-offline`.
+
+`make test-active-defense` additionally requires a ready Talon responder, a fresh
+successful `kubernetes:terminate` event for the test pod, and disappearance of the
+original pod UID before cleanup. A surviving or replaced pod, missing evidence,
+API error, or unavailable component produces `FAIL` and a nonzero exit code.
+Talon v0.3 events omit the target UID: the test correlates their unique pod name
+and namespace with the UID captured before the trigger, and rejects replacement
+pods or conflicting event UIDs. It does not claim to verify network quarantine.
+
+Each admission, network, runtime, and active-defense check prints a JSON result
+alongside its console output. To append the records to a JSONL file:
+
+```bash
+make attack REPORT=/tmp/securekube-attack.jsonl
+make test-active-defense REPORT=/tmp/securekube-active-defense.jsonl
+```
+
+Records include `schema_version`, `timestamp`, `run_id`, `check`, `status`,
+`message`, `namespace`, and `evidence`. Reports append across runs; use `run_id`
+to distinguish them. An unwritable report causes failure. Admission probes use
+server-side dry runs. The active-defense probe also needs permission to read
+Kubernetes events; its cleanup uses a UID precondition to protect replacement pods.
+
 ```bash
 kubectl apply -f examples/secure-app.yaml              # should succeed
 kubectl apply -f examples/insecure-apps.yaml           # every pod here should be rejected

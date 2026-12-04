@@ -2,7 +2,7 @@
 
 SecureKube transforms traditional runtime security from **passive logging** into **active, zero-trust automated enforcement**.
 
-Using the official [Falco Talon](https://github.com/falcosecurity/falco-talon) response engine integrated with Falco's modern eBPF driver, the cluster detects in-flight exploitation and terminates compromised workloads or isolates them into network quarantine within milliseconds.
+The [Falco Talon](https://github.com/falcosecurity/falco-talon) response engine receives Falco alerts and requests the configured Kubernetes response. The verification below checks observed detection and termination rather than assuming the pipeline succeeded. Applying a quarantine label alone does not demonstrate network isolation.
 
 ---
 
@@ -122,7 +122,12 @@ make test-active-defense
 ```
 
 This test:
-1. Deploys a compliant pod in the `default` namespace.
-2. Simulates an unauthorized interactive terminal execution (`sh -c 'uname -a'`).
-3. Verifies that Falco captures the event via eBPF, dispatches to Talon via FalcoSidekick, and terminates the container.
-4. Asserts that the workload enters `Terminating` or deleted state automatically.
+1. Requires ready Falco/Talon pods and access to Falco logs and Kubernetes events.
+2. Deploys a compliant temporary pod and captures its unique name, namespace, and UID.
+3. Executes a terminal shell with a unique marker and waits for a fresh Falco event matching that pod and command.
+4. Requires a fresh Talon `kubernetes:terminate:success` event and disappearance of the original pod before cleanup. `Running`, `Terminating`, and other remaining pod states fail if they persist through the timeout.
+5. Fails on a replacement UID, missing events, API errors, unavailable components, or incomplete cleanup. Cleanup uses the original UID as a deletion precondition.
+
+The [Talon v0.3 notifier](https://github.com/falcosecurity/falco-talon/blob/v0.3.0/notifiers/k8sevents/k8sevents.go) omits `involvedObject.uid`. Such events are correlated using the fresh event time and unique test pod name/namespace, bound to the pod UID captured before the trigger. If an event supplies a UID, it must match. This is observed event/lifecycle correlation, not a cryptographic attribution of the delete request.
+
+Use `make test-active-defense REPORT=/tmp/active-defense.jsonl` to append structured results alongside the console output. Records include the original pod UID and, on success, the Talon event name/UID. A missing target UID is represented as `null` rather than invented. This probe verifies termination; it does not test the sensitive-file rule or network quarantine.

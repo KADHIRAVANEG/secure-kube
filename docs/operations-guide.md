@@ -95,7 +95,7 @@ To deploy an application successfully onto SecureKube, the pod manifest must adh
 
 ### Reference Compliant Pod
 
-See [`examples/secure-app.yaml`](../examples/secure-app.yaml) for a fully annotated production-grade template:
+See [`examples/secure-app.yaml`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/examples/secure-app.yaml) for a fully annotated production-grade template:
 
 ```yaml
 apiVersion: v1
@@ -191,8 +191,8 @@ Storing raw secrets in Git repositories is a critical vulnerability. SecureKube 
 ### How It Works
 
 1. **Local Key Generation**: A private/public Age keypair is generated locally (`~/.config/sops/age/keys.txt`).
-2. **Public Key Configuration**: The public recipient is committed to [`.sops.yaml`](../.sops.yaml) targeting `.*\.enc\.ya?ml$`.
-3. **Encrypted in Git**: Kubernetes Secret manifests (e.g., [`gitops/secrets/database-credentials.enc.yaml`](../gitops/secrets/database-credentials.enc.yaml)) are committed fully encrypted. Only keys and metadata remain plaintext; sensitive payload values are AES-256-GCM encrypted.
+2. **Public Key Configuration**: The public recipient is committed to [`.sops.yaml`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/.sops.yaml) targeting `.*\.enc\.ya?ml$`.
+3. **Encrypted in Git**: Kubernetes Secret manifests (e.g., [`gitops/secrets/database-credentials.enc.yaml`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/gitops/secrets/database-credentials.enc.yaml)) are committed fully encrypted. Only keys and metadata remain plaintext; sensitive payload values are AES-256-GCM encrypted.
 4. **On-the-Fly Application**: Manifests are decrypted in-memory during application without writing plaintext to disk.
 
 ### Secrets Lifecycle Operations
@@ -213,7 +213,7 @@ make secrets-apply
 
 ### Reference Pod Consuming Decrypted Secret
 
-See [`examples/secure-app-with-secret.yaml`](../examples/secure-app-with-secret.yaml) for a hardened, admitted workload consuming database credentials via environment variables:
+See [`examples/secure-app-with-secret.yaml`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/examples/secure-app-with-secret.yaml) for a hardened, admitted workload consuming database credentials via environment variables:
 
 ```bash
 kubectl apply -f examples/secure-app-with-secret.yaml
@@ -224,7 +224,7 @@ kubectl logs -n default pod/secure-app-with-secret
 
 ## 8. Automated Security Assault & Defense Simulator (`make attack`)
 
-SecureKube provides an integrated offensive attack simulation suite ([`scripts/simulate-attacks.sh`](../scripts/simulate-attacks.sh)) to empirically verify that every defense layer actively repels real-world cyber threats.
+SecureKube provides an integrated offensive attack simulation suite ([`scripts/simulate-attacks.sh`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/simulate-attacks.sh)) to empirically verify that every defense layer actively repels real-world cyber threats.
 
 ### Running the Assault Suite
 
@@ -251,7 +251,7 @@ The assault suite outputs a definitive defense score (100% resilience) and is su
 
 ## 9. Automated Workload Hardening (`make harden`)
 
-Developers often struggle with the 12+ required securityContext and resource fields required by Gatekeeper and Pod Security Standards. SecureKube includes [`scripts/harden-manifest.py`](../scripts/harden-manifest.py), an automated AST-based manifest transformer:
+Developers often struggle with the 12+ required securityContext and resource fields required by Gatekeeper and Pod Security Standards. SecureKube includes [`scripts/harden-manifest.py`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/harden-manifest.py), an automated AST-based manifest transformer:
 
 ### Usage
 
@@ -279,7 +279,7 @@ make harden FILE=my-insecure-pod.yaml OUTPUT=my-hardened-pod.yaml
 
 Starting in Kubernetes 1.30, admission control can be executed in-process inside `kube-apiserver` using Common Expression Language (CEL), bypassing webhook latencies (50–200ms) and avoiding webhook failure deadlocks.
 
-SecureKube deploys 8 native CEL policies located in [`kustomize/base/vap/`](../kustomize/base/vap/):
+SecureKube deploys 8 native CEL policies located in [`kustomize/base/vap/`](https://github.com/KADHIRAVANEG/secure-kube/tree/main/kustomize/base/vap):
 1. `vap-no-privileged`: Prohibits `securityContext.privileged: true`.
 2. `vap-no-root`: Enforces `runAsNonRoot: true` or non-zero `runAsUser`.
 3. `vap-readonly-rootfs`: Enforces `readOnlyRootFilesystem: true`.
@@ -303,7 +303,7 @@ kubectl apply -f examples/insecure-apps.yaml
 
 ## 11. NetworkPolicy Auto-Discovery / Generator (`make generate-network-policy`)
 
-Debugging silent packet drops in zero-trust environments can stall developer velocity. SecureKube includes [`scripts/generate-network-policy.sh`](../scripts/generate-network-policy.sh) to auto-generate minimal least-privilege egress and ingress rules.
+Debugging silent packet drops in zero-trust environments can stall developer velocity. SecureKube includes [`scripts/generate-network-policy.sh`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/generate-network-policy.sh) to auto-generate minimal least-privilege egress and ingress rules.
 
 ### Usage
 
@@ -325,7 +325,7 @@ For enterprise environments using HashiCorp Vault, AWS Secrets Manager, or GCP S
 
 ### Architecture
 - Runs with hardened non-root container specs (`helm/external-secrets-values.yaml`).
-- Configures `ClusterSecretStore` ([`gitops/secrets/eso/cluster-secret-store.yaml`](../gitops/secrets/eso/cluster-secret-store.yaml)).
+- Configures `ClusterSecretStore` ([`gitops/secrets/eso/cluster-secret-store.yaml`](https://github.com/KADHIRAVANEG/secure-kube/blob/main/gitops/secrets/eso/cluster-secret-store.yaml)).
 - Local environments use the built-in `fake` provider for zero-cost, zero-dependency testing.
 - Includes pre-configured production blocks for Vault, AWS Secrets Manager, and GCP Secret Manager.
 
