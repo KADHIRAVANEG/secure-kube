@@ -238,7 +238,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../operations-guide/" class="md-tabs__link">
+        <a href="../compatibility/" class="md-tabs__link">
           
   
   
@@ -528,6 +528,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility & upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1058,6 +1086,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#compatibility-refresh-18-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility refresh — 18 December 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1323,6 +1362,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#compatibility-refresh-18-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility refresh — 18 December 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1566,6 +1616,15 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="compatibility-refresh-18-december-2026">Compatibility refresh — 18 December 2026<a class="headerlink" href="#compatibility-refresh-18-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Centralized reviewed CLI, chart, Calico and digest-pinned kind node versions.</li>
+<li>Added read-only <code>make doctor</code>, chart rendering and GitOps version-drift checks.</li>
+<li>Verify tool downloads against upstream checksums in Docker and CI.</li>
+<li>Updated kubeadm patches to v1beta4 and fixed duplicate Grafana settings.</li>
+<li>Corrected Falco JSON settings and enabled Talon response for standalone demo pods.</li>
+<li>Added upgrade guidance and preflight regression tests.</li>
+</ul>
 <p>All notable changes to SecureKube are documented here.
 Format follows <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>.
 Versioning follows <a href="https://semver.org/">Semantic Versioning</a>.</p>
