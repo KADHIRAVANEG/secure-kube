@@ -6,6 +6,9 @@ set -euo pipefail
 
 ARGOCD_NAMESPACE="argocd"
 GITOPS_DIR="gitops/apps"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck disable=SC1091
+source "${ROOT}/versions.env"
 
 # ---------- 1. Detect repo URL from git remote ----------
 REPO_URL=$(git remote get-url origin 2>/dev/null || echo "")
@@ -23,7 +26,7 @@ echo "→ Installing Argo CD..."
 helm repo add argo https://argoproj.github.io/argo-helm --force-update
 helm repo update
 kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
-helm upgrade --install argocd argo/argo-cd \
+helm upgrade --install argocd argo/argo-cd --version "${ARGOCD_CHART_VERSION}" \
   --namespace "${ARGOCD_NAMESPACE}" --create-namespace \
   --wait --timeout 300s \
   -f helm/argocd-values.yaml

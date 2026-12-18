@@ -9,6 +9,15 @@ terraform {
   }
 }
 
+# Shared with Make, the tooling image and CI. Only literal KEY=value lines are used.
+locals {
+  versions = {
+    for line in split("\n", file("${path.module}/../../versions.env")) :
+    split("=", line)[0] => split("=", line)[1]
+    if can(regex("^[A-Z_]+=", line))
+  }
+}
+
 # ------------------------------------------------------------------
 # Cluster provisioning via the real `kind` CLI, driven by a static
 # YAML config (kind-config.yaml). We moved away from the tehcyx/kind
@@ -22,6 +31,7 @@ resource "null_resource" "kind_cluster" {
   triggers = {
     cluster_name = var.cluster_name
     config_hash  = filesha256("${path.module}/kind-config.yaml")
+    node_image   = local.versions["KIND_NODE_IMAGE"]
   }
 
   provisioner "local-exec" {
@@ -29,9 +39,9 @@ resource "null_resource" "kind_cluster" {
       set -e
       cd "${path.module}"
       if kind get clusters | grep -qx "${var.cluster_name}"; then
-        echo "Cluster '${var.cluster_name}' already exists, skipping creation"
+        echo "Cluster '${var.cluster_name}' already exists; verify its node version with make doctor"
       else
-        kind create cluster --name ${var.cluster_name} --config kind-config.yaml --wait 120s
+        kind create cluster --name ${var.cluster_name} --config kind-config.yaml --image ${local.versions["KIND_NODE_IMAGE"]} --wait 180s
       fi
     EOT
   }
@@ -47,10 +57,15 @@ resource "null_resource" "kind_cluster" {
 resource "null_resource" "install_calico" {
   count = var.enable_network_policy_cni ? 1 : 0
 
+  triggers = {
+    cluster_id     = null_resource.kind_cluster.id
+    calico_version = local.versions["CALICO_VERSION"]
+  }
+
   depends_on = [null_resource.kind_cluster]
 
   provisioner "local-exec" {
-    command = "kubectl --context kind-${var.cluster_name} apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/calico.yaml"
+    command = "kubectl --context kind-${var.cluster_name} apply -f https://raw.githubusercontent.com/projectcalico/calico/v${local.versions["CALICO_VERSION"]}/manifests/calico.yaml"
   }
 }
 
@@ -58,6 +73,11 @@ resource "null_resource" "install_calico" {
 # back to the Makefile — otherwise `make policies` / `make gatekeeper`
 # could run against a cluster that still can't schedule pods.
 resource "null_resource" "wait_for_nodes_ready" {
+  triggers = {
+    cluster_id = null_resource.kind_cluster.id
+    calico_id  = join("", null_resource.install_calico[*].id)
+  }
+
   depends_on = [null_resource.install_calico, null_resource.kind_cluster]
 
   provisioner "local-exec" {

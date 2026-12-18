@@ -1,5 +1,15 @@
 # Changelog
 
+## Compatibility refresh — 18 December 2026
+
+- Centralized reviewed CLI, chart, Calico and digest-pinned kind node versions.
+- Added read-only `make doctor`, chart rendering and GitOps version-drift checks.
+- Verify tool downloads against upstream checksums in Docker and CI.
+- Updated kubeadm patches to v1beta4 and fixed duplicate Grafana settings.
+- Corrected Falco JSON settings and enabled Talon response for standalone demo pods.
+- Added upgrade guidance and preflight regression tests.
+
+
 All notable changes to SecureKube are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).

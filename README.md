@@ -409,3 +409,19 @@ securekube/
 - [x] Active Threat Termination & Pod Quarantine via Falco Talon (`make talon`, `make test-active-defense`)
 - [x] SLSA Level 3 Supply-Chain Attestation & SPDX SBOM via Syft + Cosign (`make verify-sbom`)
 - [x] Interactive Documentation Portal via Material for MkDocs deployed to GitHub Pages (`kadhiravaneg.github.io/secure-kube`)
+
+## Compatibility baseline
+
+The reviewed local-lab versions live in [`versions.env`](versions.env). Install the
+checksum-verified Linux tools with `./scripts/install-tools.sh`, put
+`$HOME/.local/bin` first in `PATH`, then run:
+
+```sh
+python3 -m pip install -r requirements-tools.txt  # use a virtual environment
+make doctor
+make check-compatibility
+make render-charts
+```
+
+See [compatibility and upgrade notes](docs/compatibility.md) before applying these
+changes to an existing cluster. Terraform replacement can delete that cluster.

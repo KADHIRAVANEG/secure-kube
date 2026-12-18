@@ -142,6 +142,4 @@ kubeScheduler:
 kubeProxy:
   enabled: false   # kind uses different proxy setup
 
-grafana:
-  image:
-    tag: "11.4.0"
+# Grafana image is supplied by the pinned chart dependency; do not override with an older release.

@@ -9,7 +9,7 @@ spec:
   project: securekube-infra
   sources:
     - repoURL: https://argoproj.github.io/argo-helm
-      targetRevision: 10.4.1
+      targetRevision: 10.20.12
       chart: argo-cd
       helm:
         valueFiles:

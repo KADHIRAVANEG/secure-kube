@@ -16,6 +16,7 @@ spec:
   # Only allow syncing from this specific repo.
   # Change PLACEHOLDER to your actual GitHub repo URL.
   sourceRepos:
+    - https://github.com/KADHIRAVANEG/secure-kube
     - https://github.com/PLACEHOLDER/securekube
 
   destinations:
@@ -34,6 +35,10 @@ spec:
 
   # Cluster-scoped resources these apps are allowed to manage.
   clusterResourceWhitelist:
+    - group: "admissionregistration.k8s.io"
+      kind: ValidatingAdmissionPolicy
+    - group: "admissionregistration.k8s.io"
+      kind: ValidatingAdmissionPolicyBinding
     - group: "templates.gatekeeper.sh"
       kind: ConstraintTemplate
     - group: "constraints.gatekeeper.sh"

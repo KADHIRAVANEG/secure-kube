@@ -46,3 +46,9 @@ cosign.key
 keys.txt
 *.dec.yaml
 *.dec.yml
+
+# Local documentation builds and Python environments
+site/
+.venv/
+__pycache__/
+*.pyc

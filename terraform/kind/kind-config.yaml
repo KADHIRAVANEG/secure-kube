@@ -1,55 +1,56 @@
-# Consumed directly by `kind create cluster --config kind-config.yaml`
-# (see main.tf). Kept as a static file rather than templated per
-# control-plane/worker count for reliability — the tehcyx/kind
-# Terraform provider's dynamic node blocks with kubeadmConfigPatches
-# were unreliable for multi-node joins. Edit node counts here directly
-# if you need more than 1 control-plane + 2 workers.
+# kubeadm v1beta4 argument lists for the pinned Kubernetes 1.37 node image.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
-
-# CIS 5.3.2 — disable the default CNI (kindnet doesn't enforce
-# NetworkPolicy) so Calico can be installed instead.
 networking:
   disableDefaultCNI: true
-  podSubnet: "10.244.0.0/16"
-  serviceSubnet: "10.96.0.0/12"
-
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/12
 nodes:
-  - role: control-plane
-    kubeadmConfigPatches:
-      - |
-        kind: ClusterConfiguration
-        apiServer:
-          extraArgs:
-            audit-log-path: /var/log/kubernetes/audit.log
-            audit-log-maxage: "30"
-            audit-log-maxbackup: "10"
-            audit-log-maxsize: "100"
-            audit-policy-file: /etc/kubernetes/audit-policy.yaml
-            profiling: "false"
-            enable-admission-plugins: NodeRestriction,PodSecurity
-          extraVolumes:
-            - name: audit-policy
-              hostPath: /etc/kubernetes/audit-policy.yaml
-              mountPath: /etc/kubernetes/audit-policy.yaml
-              readOnly: true
-              pathType: File
-            - name: audit-logs
-              hostPath: /var/log/kubernetes
-              mountPath: /var/log/kubernetes
-              readOnly: false
-              pathType: DirectoryOrCreate
-        controllerManager:
-          extraArgs:
-            profiling: "false"
-            terminated-pod-gc-threshold: "50"
-        scheduler:
-          extraArgs:
-            profiling: "false"
-    extraMounts:
-      - hostPath: ./audit-policy.yaml
-        containerPath: /etc/kubernetes/audit-policy.yaml
+- role: control-plane
+  kubeadmConfigPatches:
+  - |
+    apiVersion: kubeadm.k8s.io/v1beta4
+    kind: ClusterConfiguration
+    apiServer:
+      extraArgs:
+      - name: audit-log-path
+        value: /var/log/kubernetes/audit.log
+      - name: audit-log-maxage
+        value: '30'
+      - name: audit-log-maxbackup
+        value: '10'
+      - name: audit-log-maxsize
+        value: '100'
+      - name: audit-policy-file
+        value: /etc/kubernetes/audit-policy.yaml
+      - name: profiling
+        value: 'false'
+      - name: enable-admission-plugins
+        value: NodeRestriction,PodSecurity
+      extraVolumes:
+      - name: audit-policy
+        hostPath: /etc/kubernetes/audit-policy.yaml
+        mountPath: /etc/kubernetes/audit-policy.yaml
         readOnly: true
-
-  - role: worker
-  - role: worker
+        pathType: File
+      - name: audit-logs
+        hostPath: /var/log/kubernetes
+        mountPath: /var/log/kubernetes
+        readOnly: false
+        pathType: DirectoryOrCreate
+    controllerManager:
+      extraArgs:
+      - name: profiling
+        value: 'false'
+      - name: terminated-pod-gc-threshold
+        value: '50'
+    scheduler:
+      extraArgs:
+      - name: profiling
+        value: 'false'
+  extraMounts:
+  - hostPath: ./audit-policy.yaml
+    containerPath: /etc/kubernetes/audit-policy.yaml
+    readOnly: true
+- role: worker
+- role: worker

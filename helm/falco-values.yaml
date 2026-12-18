@@ -24,12 +24,11 @@ falcosidekick:
       port: 2802
 
 falco:
-  jsonOutput: true
-  jsonIncludeOutputProperty: true
+  json_output: true
+  json_include_output_property: true
   rules_files:
     - /etc/falco/falco_rules.yaml
     - /etc/falco/falco_rules.local.yaml
-    - /etc/falco/k8s_audit_rules.yaml
 
 resources:
   requests:

@@ -1,0 +1,2 @@
+# Required by compatibility checks and security probes.
+PyYAML==6.0.5

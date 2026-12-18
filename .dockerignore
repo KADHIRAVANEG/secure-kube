@@ -10,3 +10,19 @@
 .DS_Store
 Thumbs.db
 terraform/kind/*-config
+
+# Local credentials and generated files must never enter a tooling image.
+**/*.key
+**/keys.txt
+.env
+.env.*
+config.local.env
+**/kubeconfig*
+**/*.kubeconfig
+**/.kube/
+**/*.dec.yaml
+**/*.dec.yml
+argocd-password.txt
+site/
+.venv/
+**/__pycache__/

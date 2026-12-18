@@ -24,8 +24,8 @@ audit:
       cpu: 100m
       memory: 256Mi
 
-# Fail closed: if the webhook is unreachable, deny the request rather
-# than silently letting it through.
+# Fail open to avoid a Calico/Gatekeeper bootstrap deadlock in the local lab.
+# Native CEL admission remains available; see docs/architecture.md.
 emitAdmissionEvents: true
 disableValidatingWebhook: false
 validatingWebhookFailurePolicy: Ignore

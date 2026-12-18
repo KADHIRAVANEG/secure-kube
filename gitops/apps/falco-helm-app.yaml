@@ -9,7 +9,7 @@ spec:
   project: securekube-infra
   sources:
     - repoURL: https://falcosecurity.github.io/charts
-      targetRevision: 9.1.0
+      targetRevision: 9.2.2
       chart: falco
       helm:
         valueFiles:

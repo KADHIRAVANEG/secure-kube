@@ -80,6 +80,7 @@ nav:
       - Project overview: index.md
       - Architecture: architecture.md
   - Guides:
+      - Compatibility & upgrades: compatibility.md
       - Operations Guide: operations-guide.md
       - Runtime response: active-defense.md
   - Security:

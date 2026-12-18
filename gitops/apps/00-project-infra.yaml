@@ -9,6 +9,8 @@ spec:
   description: "SecureKube Infrastructure — Helm releases for core components"
 
   sourceRepos:
+    - https://github.com/KADHIRAVANEG/secure-kube
+    - https://charts.external-secrets.io
     - https://github.com/PLACEHOLDER/securekube
     - https://argoproj.github.io/argo-helm
     - https://open-policy-agent.github.io/gatekeeper/charts
@@ -16,6 +18,8 @@ spec:
     - https://prometheus-community.github.io/helm-charts
 
   destinations:
+    - server: https://kubernetes.default.svc
+      namespace: external-secrets
     - server: https://kubernetes.default.svc
       namespace: gatekeeper-system
     - server: https://kubernetes.default.svc

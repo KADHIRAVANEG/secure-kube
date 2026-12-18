@@ -65,6 +65,7 @@ config:
       actionner: kubernetes:terminate
       parameters:
         grace_period_seconds: 0
+        ignore_standalone_pods: false
         ignore_daemonsets: true
         ignore_statefulsets: false
 

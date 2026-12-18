@@ -6,31 +6,32 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
+      - uses: actions/setup-python@v5
         with:
-          terraform_version: "1.7.5"
+          python-version: '3.11'
 
-      - name: Set up kubectl
-        uses: azure/setup-kubectl@v4
-
-      - name: Set up Helm
-        uses: azure/setup-helm@v4
-
-      - name: Install kind
+      - name: Install reviewed tooling (verified checksums)
         run: |
-          curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64
-          chmod +x ./kind
-          sudo mv ./kind /usr/local/bin/kind
+          ./scripts/install-tools.sh "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          python3 -m pip install -r requirements-tools.txt
+
+      - name: Check version drift and render every chart
+        run: |
+          make check-compatibility
+          make render-charts
 
       - name: Scan repo for vulnerabilities (Trivy)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -39,10 +40,10 @@ jobs:
           ignore-unfixed: true
           format: table
 
-      - name: Install shellcheck and gator
+      - name: Install shellcheck
         run: |
-          sudo apt-get update && sudo apt-get install -y shellcheck
-          curl -sSL https://github.com/open-policy-agent/gatekeeper/releases/download/v3.18.0/gator-v3.18.0-linux-amd64.tar.gz | sudo tar -xz -C /usr/local/bin gator
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
 
       - name: Run linting (shellcheck, terraform, YAML)
         run: make lint

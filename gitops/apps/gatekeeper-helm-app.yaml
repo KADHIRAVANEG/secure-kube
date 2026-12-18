@@ -9,7 +9,7 @@ spec:
   project: securekube-infra
   sources:
     - repoURL: https://open-policy-agent.github.io/gatekeeper/charts
-      targetRevision: 3.23.1
+      targetRevision: 3.24.0
       chart: gatekeeper
       helm:
         valueFiles:
