@@ -13,7 +13,7 @@
 #     make deploy
 
 # ── Stage 1: download all tool binaries ──────────────────────────────
-FROM alpine:3.23 AS downloader
+FROM alpine:3.24 AS downloader
 
 ARG TARGETARCH=amd64
 
