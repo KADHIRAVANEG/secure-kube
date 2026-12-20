@@ -302,7 +302,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../contributing/" class="md-tabs__link">
+        <a href="../publishing/" class="md-tabs__link">
           
   
   
@@ -1058,6 +1058,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../publishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../contributing/" class="md-nav__link">
         
   
@@ -1287,7 +1343,7 @@
 <p>SecureKube implements a strict <strong>zero-trust network model</strong> powered by <a href="https://www.tigera.io/project-calico/">Project Calico CNI</a>. By default, all network traffic is dropped unless an explicit, least-privilege <code>NetworkPolicy</code> allows it.</p>
 <hr />
 <h2 id="default-deny-architecture">🔒 Default-Deny Architecture<a class="headerlink" href="#default-deny-architecture" title="Permanent link">&para;</a></h2>
-<p>The cluster ships with a cluster-wide default-deny policy in <code>kustomize/base/network-policies/default-deny.yaml</code>:</p>
+<p>The cluster ships with a default-deny policy for <code>default</code> and <code>securekube-workloads</code> in <code>kustomize/base/network-policies/common/default-deny.yaml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkPolicy</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">metadata</span><span class="p">:</span>
