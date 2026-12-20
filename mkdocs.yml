@@ -91,6 +91,8 @@ nav:
       - AWS EKS Hardening: cloud/eks.md
       - GCP GKE Hardening: cloud/gke.md
   - Project:
+      - Publishing: publishing.md
+      - Lab verification: lab-verification.md
       - Contributing: contributing.md
       - Security Policy: security-policy.md
       - Code of Conduct: code-of-conduct.md

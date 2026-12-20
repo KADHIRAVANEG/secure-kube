@@ -12,9 +12,9 @@
   <a href="https://hub.docker.com/r/joker53/secure-kube"><img src="https://img.shields.io/docker/pulls/joker53/secure-kube?style=for-the-badge&color=blue&logo=docker" alt="Docker Pulls"></a>
   <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/LICENSE"><img src="https://img.shields.io/github/license/KADHIRAVANEG/secure-kube?style=for-the-badge&color=blue" alt="License"></a>
   <br>
-  <a href="https://kadhiravaneg.github.io/secure-kube/"><img src="https://img.shields.io/badge/CIS%201.30-Passing-success?style=for-the-badge&logo=kubernetes" alt="CIS 1.30"></a>
+  <a href="https://kadhiravaneg.github.io/secure-kube/"><img src="https://img.shields.io/badge/Kubernetes-1.37%20lab-blue?style=for-the-badge&logo=kubernetes" alt="Kubernetes lab baseline"></a>
   <a href="https://kadhiravaneg.github.io/secure-kube/active-defense/"><img src="https://img.shields.io/badge/Defense-Falco%20Talon-blueviolet?style=for-the-badge" alt="Active Defense"></a>
-  <a href="https://kadhiravaneg.github.io/secure-kube/supply-chain/"><img src="https://img.shields.io/badge/SLSA-Level%203-success?style=for-the-badge&logo=sigstore" alt="SLSA Level 3"></a>
+  <a href="https://kadhiravaneg.github.io/secure-kube/supply-chain/"><img src="https://img.shields.io/badge/SBOM-SPDX-blue?style=for-the-badge&logo=sigstore" alt="SPDX SBOM"></a>
   <a href="https://kadhiravaneg.github.io/secure-kube/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-blue?style=for-the-badge&logo=materialformkdocs" alt="Documentation"></a>
 </p>
 
@@ -425,3 +425,19 @@ make render-charts
 
 See [compatibility and upgrade notes](docs/compatibility.md) before applying these
 changes to an existing cluster. Terraform replacement can delete that cluster.
+
+## Package distributions
+
+The `1.7.0rc1` candidate prepares an installable `securekube-cli` distribution,
+standalone Terraform module archives, and the tooling container. Registry uploads
+and account registration are separate from local builds.
+
+```sh
+python -m pip install build
+python -m build
+pipx install dist/securekube_cli-1.7.0rc1-py3-none-any.whl
+securekube --version
+```
+
+See [publishing and registry setup](docs/publishing.md) for PyPI trusted publishing,
+GitHub Releases, GHCR, Docker Hub, Terraform Registry and Artifact Hub instructions.

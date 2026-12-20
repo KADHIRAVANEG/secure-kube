@@ -23,6 +23,10 @@ server:
       memory: 512Mi
 
 repoServer:
+  # Cold Git fetches can exceed the default 90s on a college connection.
+  env:
+    - name: ARGOCD_EXEC_TIMEOUT
+      value: 5m
   resources:
     requests:
       cpu: 50m
@@ -32,7 +36,9 @@ repoServer:
       memory: 512Mi
 
 applicationSet:
-  enabled: false   # not needed for a single-cluster monorepo setup
+  # Chart 10 always renders this Deployment; `enabled` is no longer supported.
+  # No controller pods are needed for a single-cluster monorepo setup.
+  replicas: 0
 
 notifications:
   enabled: false   # no alerting integration for local lab
@@ -41,7 +47,9 @@ dex:
   enabled: false   # no SSO — use the admin password locally
 
 configs:
-  params:
-    # Manual sync only — Argo CD will show drift but not apply it automatically.
-    # You approve syncs via the UI (make dashboard-argocd) or CLI (make sync).
+  cm:
     application.resourceTrackingMethod: annotation
+  params:
+    # Keep RPC deadlines longer than the subprocess timeout above.
+    controller.repo.server.timeout.seconds: "360"
+    server.repo.server.timeout.seconds: "360"

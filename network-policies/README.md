@@ -2,7 +2,7 @@
 
 Per-workload egress and ingress NetworkPolicy templates for SecureKube.
 
-The cluster ships with a `default-deny-all` policy (`kustomize/base/network-policies/default-deny.yaml`) that blocks **ALL** ingress and egress across all managed namespaces. These templates allow you to explicitly declare least-privilege network paths for each microservice — the foundational principle of zero-trust Kubernetes networking.
+The cluster ships with a `default-deny-all` policy (`kustomize/base/network-policies/common/default-deny.yaml`) that blocks **ALL** ingress and egress in the `default` and `securekube-workloads` namespaces. These templates allow you to explicitly declare least-privilege network paths for each microservice — the foundational principle of zero-trust Kubernetes networking.
 
 ---
 

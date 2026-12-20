@@ -17,7 +17,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "${WORK}"' EXIT
 mkdir -p "${DEST}"
 cd "${WORK}"
-fetch() { curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 300 "$1" -o "$2"; }
+fetch() { curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 1800 "$1" -o "$2"; }
 verify_list() {
   local filename="$1" list="$2" digest
   digest=$(awk -v name="${filename}" '{file=$2; sub(/^\*/, "", file); sub(/^\.\//, "", file); if (file == name) print $1}' "${list}")

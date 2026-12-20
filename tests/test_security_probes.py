@@ -350,6 +350,55 @@ class TalonEventTests(unittest.TestCase):
                 self.assertIsNone(self.matches(entry))
 
 
+class TalonIncompleteReferenceTests(unittest.TestCase):
+    """Actual Talon 0.3 event shape observed in the separate integration lab."""
+
+    def event(self):
+        return talon_event(
+            involvedObject={"kind": "Pod", "namespace": "default"},
+            message=(
+                "Status: success\n"
+                "Event: shell command=sh -c printf securekube-runtime-test terminal=34816\n"
+                "Namespace: default\nPod: probe-runtime\n"
+                'Output: the pod "probe-runtime" in the namespace "default" has been terminated\n'
+            ),
+        )
+
+    def matches(self, event, marker="securekube-runtime-test"):
+        return probes.matching_talon_event(
+            [event], "default", "probe-runtime", "original-uid", NOW, marker=marker
+        )
+
+    def test_message_target_requires_exact_command_marker(self):
+        self.assertIsNotNone(self.matches(self.event()))
+        self.assertIsNone(self.matches(self.event(), marker=None))
+        self.assertIsNone(self.matches(self.event(), marker="securekube-runtime-other"))
+        event = self.event()
+        event["message"] = event["message"].replace("securekube-runtime-test", "securekube-runtime-test-extra")
+        self.assertIsNone(self.matches(event))
+
+    def test_exact_namespace_pod_and_termination_output_are_required(self):
+        for text in ("Namespace: default", "Pod: probe-runtime", 'Output: the pod "probe-runtime" in the namespace "default" has been terminated'):
+            with self.subTest(text=text):
+                event = self.event()
+                event["message"] = event["message"].replace(text, text + "-other")
+                self.assertIsNone(self.matches(event))
+
+    def test_message_never_overrides_conflicting_object_identity(self):
+        for key, value in (("name", "another-pod"), ("uid", "replacement-uid"), ("namespace", "another-namespace")):
+            with self.subTest(key=key):
+                event = self.event()
+                event["involvedObject"][key] = value
+                self.assertIsNone(self.matches(event))
+
+    def test_incomplete_reference_still_requires_fresh_success_from_talon(self):
+        for update in ({"eventTime": (NOW-dt.timedelta(seconds=1)).isoformat()}, {"reason": "falco-talon:action:kubernetes:terminate:failure"}, {"source": {"component": "other-controller"}}):
+            with self.subTest(update=update):
+                event = self.event()
+                event.update(update)
+                self.assertIsNone(self.matches(event))
+
+
 class ActiveDefenseTests(unittest.TestCase):
     def setUp(self):
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))

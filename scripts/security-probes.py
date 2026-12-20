@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import os
 import pty
+import re
 import subprocess
 import time
 import uuid
@@ -416,10 +417,13 @@ class Probes:
                 "-n",
                 self.namespace,
                 "--field-selector",
-                f"involvedObject.name={name},involvedObject.kind=Pod",
+                "involvedObject.kind=Pod",
             )
             response = (
-                matching_talon_event(events["items"], self.namespace, name, uid, since)
+                matching_talon_event(
+                    events["items"], self.namespace, name, uid, since,
+                    marker=f"securekube-runtime-{self.run_id}",
+                )
                 or response
             )
             pod = self.current_pod(name)
@@ -432,6 +436,10 @@ class Probes:
                     talon_event=response["metadata"]["name"],
                     talon_event_uid=response["metadata"]["uid"],
                     talon_target_uid=response["involvedObject"].get("uid"),
+                    talon_target_reference=(
+                        "involvedObject" if response["involvedObject"].get("name")
+                        else "message-and-command-marker"
+                    ),
                     original_pod_absent=True,
                 )
                 print(
@@ -498,10 +506,24 @@ def matching_talon_event(
     name: str,
     uid: str,
     since: dt.datetime,
+    marker: str | None = None,
 ) -> dict[str, Any] | None:
     for event in events:
         try:
             target = event["involvedObject"]
+            # Talon 0.3 can omit both name and UID from involvedObject. Its
+            # message still carries exact target lines and the triggering
+            # command. Require all three plus the fresh timestamp in that case.
+            lines = event.get("message", "").splitlines()
+            event_line = next((line for line in lines if line.startswith("Event: ")), "")
+            message_target = (
+                not target.get("name")
+                and marker is not None
+                and f"Namespace: {namespace}" in lines
+                and f"Pod: {name}" in lines
+                and f'Output: the pod "{name}" in the namespace "{namespace}" has been terminated' in lines
+                and re.search(rf"(?<![\w-]){re.escape(marker)}(?![\w-])", event_line) is not None
+            )
             timestamp = (
                 event.get("eventTime")
                 or event.get("lastTimestamp")
@@ -510,7 +532,7 @@ def matching_talon_event(
             if (
                 target.get("kind") == "Pod"
                 and target.get("namespace") == namespace
-                and target.get("name") == name
+                and (target.get("name") == name or message_target)
                 and target.get("uid", uid) == uid
                 and event.get("reason", "").startswith("falco-talon:")
                 and event["reason"].endswith(":kubernetes:terminate:success")

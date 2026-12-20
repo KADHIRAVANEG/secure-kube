@@ -41,7 +41,9 @@ resource "null_resource" "kind_cluster" {
       if kind get clusters | grep -qx "${var.cluster_name}"; then
         echo "Cluster '${var.cluster_name}' already exists; verify its node version with make doctor"
       else
-        kind create cluster --name ${var.cluster_name} --config kind-config.yaml --image ${local.versions["KIND_NODE_IMAGE"]} --wait 180s
+        # With kindnet disabled, nodes cannot become Ready until the next
+        # resource installs Calico. Wait for node readiness only after CNI.
+        kind create cluster --name ${var.cluster_name} --config kind-config.yaml --image ${local.versions["KIND_NODE_IMAGE"]} --wait 0s
       fi
     EOT
   }
@@ -65,7 +67,14 @@ resource "null_resource" "install_calico" {
   depends_on = [null_resource.kind_cluster]
 
   provisioner "local-exec" {
-    command = "kubectl --context kind-${var.cluster_name} apply -f https://raw.githubusercontent.com/projectcalico/calico/v${local.versions["CALICO_VERSION"]}/manifests/calico.yaml"
+    command = <<-EOT
+      set -e
+      kubectl --context kind-${var.cluster_name} apply -f https://raw.githubusercontent.com/projectcalico/calico/v${local.versions["CALICO_VERSION"]}/manifests/calico.yaml
+      # Installing CNI binaries can mark nodes Ready before calico/node has
+      # finished pulling and started routing traffic. Wait for the actual CNI.
+      kubectl --context kind-${var.cluster_name} -n kube-system rollout status daemonset/calico-node --timeout=600s
+      kubectl --context kind-${var.cluster_name} -n kube-system rollout status deployment/calico-kube-controllers --timeout=300s
+    EOT
   }
 }
 

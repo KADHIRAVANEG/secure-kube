@@ -17,8 +17,40 @@ spec:
   containers:
     - name: app
       image: docker.io/library/nginx:1.27-alpine
+      # Declaring containerPort does not change nginx's default listener (80).
+      # Keep configuration and runtime writes on the writable /tmp volume.
+      command: ["/bin/sh", "-ec"]
+      args:
+        - |
+          cat > /tmp/nginx.conf <<'NGINX'
+          pid /tmp/nginx.pid;
+          error_log /dev/stderr warn;
+          events { worker_connections 128; }
+          http {
+            access_log /dev/stdout;
+            client_body_temp_path /tmp/client_temp;
+            proxy_temp_path /tmp/proxy_temp;
+            fastcgi_temp_path /tmp/fastcgi_temp;
+            uwsgi_temp_path /tmp/uwsgi_temp;
+            scgi_temp_path /tmp/scgi_temp;
+            server {
+              listen 8080;
+              root /usr/share/nginx/html;
+              location /healthz { return 200 'ok'; }
+            }
+          }
+          NGINX
+          exec nginx -c /tmp/nginx.conf -g 'daemon off;'
       ports:
         - containerPort: 8080   # >= 1024, avoids the privileged-port rule
+      readinessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+      livenessProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
@@ -37,14 +69,6 @@ spec:
       volumeMounts:
         - name: tmp
           mountPath: /tmp
-        - name: cache
-          mountPath: /var/cache/nginx
-        - name: run
-          mountPath: /var/run
   volumes:
     - name: tmp
-      emptyDir: {}
-    - name: cache
-      emptyDir: {}
-    - name: run
       emptyDir: {}

@@ -6,7 +6,7 @@ SecureKube implements a strict **zero-trust network model** powered by [Project 
 
 ## 🔒 Default-Deny Architecture
 
-The cluster ships with a cluster-wide default-deny policy in `kustomize/base/network-policies/default-deny.yaml`:
+The cluster ships with a default-deny policy for `default` and `securekube-workloads` in `kustomize/base/network-policies/common/default-deny.yaml`:
 
 ```yaml
 apiVersion: networking.k8s.io/v1

@@ -9,8 +9,35 @@ on:
   workflow_dispatch:
 
 jobs:
+  validate-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build twine PyYAML
+      - name: Check release version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python - <<'PY'
+          import os, runpy
+          from packaging.version import Version
+          assert Version(os.environ['GITHUB_REF_NAME'][1:]) == Version(runpy.run_path('src/securekube/__init__.py')['__version__'])
+          PY
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: python -m build && python -m twine check dist/*.whl dist/securekube_cli-*.tar.gz
+      - run: python scripts/package-release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-packages
+          path: dist/
+
   # ── Job 1: Build, push, sign container image ─────────────────────
   build-and-push:
+    needs: validate-release
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +50,7 @@ jobs:
 
       - name: Set lowercase repo owner
         id: owner
-        run: echo "lc=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+        run: echo "lc=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -54,6 +81,9 @@ jobs:
           images: |
             ghcr.io/${{ steps.owner.outputs.lc }}/secure-kube
             ${{ secrets.DOCKERHUB_USERNAME }}/secure-kube
+          labels: |
+            io.artifacthub.package.readme-url=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/README.md
+            io.artifacthub.package.category=security
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern=v{{version}}
@@ -107,7 +137,7 @@ jobs:
           syft "ghcr.io/${{ steps.owner.outputs.lc }}/secure-kube@${{ steps.build.outputs.digest }}" \
             -o spdx-json=sbom.spdx.json
 
-      - name: Attest SBOM to GHCR with Cosign (SLSA Level 3 / SPDX)
+      - name: Attest SBOM to GHCR with Cosign (SPDX SBOM)
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         run: |
           cosign attest --yes \
@@ -117,7 +147,7 @@ jobs:
         env:
           COSIGN_EXPERIMENTAL: "true"
 
-      - name: Attest SBOM to Docker Hub with Cosign (SLSA Level 3 / SPDX)
+      - name: Attest SBOM to Docker Hub with Cosign (SPDX SBOM)
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         run: |
           cosign attest --yes \
@@ -155,7 +185,7 @@ jobs:
           readme-filepath: ./README.md
 
       - name: Scan container image for vulnerabilities (Trivy)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ steps.owner.outputs.lc }}/secure-kube:${{ steps.meta.outputs.version || 'edge' }}
           severity: CRITICAL,HIGH
@@ -178,7 +208,7 @@ jobs:
 
       - name: Set lowercase repo owner
         id: owner
-        run: echo "lc=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+        run: echo "lc=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
 
       - name: Generate changelog
         id: changelog
@@ -234,10 +264,15 @@ jobs:
           name: sbom
           path: .
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-packages
+          path: dist
+
       - name: Create release archive
         run: |
-          git archive --format=zip --prefix=securekube-${GITHUB_REF_NAME}/ \
-            HEAD -o securekube-${GITHUB_REF_NAME}.zip
+          git archive --format=zip --prefix="securekube-${GITHUB_REF_NAME}/" \
+            HEAD -o "securekube-${GITHUB_REF_NAME}.zip"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -247,5 +282,6 @@ jobs:
           files: |
             securekube-${{ github.ref_name }}.zip
             sbom.spdx.json
+            dist/*
           draft: false
-          prerelease: ${{ contains(github.ref_name, '-rc') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-alpha') }}
+          prerelease: ${{ contains(github.ref_name, 'rc') || contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}

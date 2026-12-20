@@ -21,6 +21,8 @@ spec:
 
   destinations:
     - server: https://kubernetes.default.svc
+      namespace: securekube-workloads
+    - server: https://kubernetes.default.svc
       namespace: default
     - server: https://kubernetes.default.svc
       namespace: kube-system

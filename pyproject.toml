@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "securekube-cli"
+dynamic = ["version"]
+description = "Kubernetes manifest hardening and evidence-based security probes"
+readme = "packaging/PYPI.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Kadhiravan E G"}]
+dependencies = ["PyYAML>=6.0.3,<7"]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Topic :: Security"]
+
+[project.scripts]
+securekube = "securekube.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/KADHIRAVANEG/secure-kube"
+Documentation = "https://kadhiravaneg.github.io/secure-kube/"
+Issues = "https://github.com/KADHIRAVANEG/secure-kube/issues"
+
+[tool.hatch.version]
+path = "src/securekube/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/securekube"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"scripts/security-probes.py" = "securekube/_probes.py"
+"scripts/harden-manifest.py" = "securekube/_harden.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "scripts/security-probes.py", "scripts/harden-manifest.py", "packaging/PYPI.md", "LICENSE", "pyproject.toml"]

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.0rc1 — Publishing candidate
+
+- Add installable CLI wheel/source distributions with explicit cluster targeting.
+- Export self-contained, licensed Terraform modules for Registry repositories.
+- Add package validation, optional PyPI trusted publishing and Artifact Hub metadata workflows.
+- Attach package archives and checksums to GitHub Releases.
+- Include isolated-lab fixes for network baselines, CNI readiness, nginx, Argo CD, Grafana and Talon event matching.
+- Cloud deployments and registry ownership remain separately verified release steps.
+
+
 ## Compatibility refresh — 18 December 2026
 
 - Centralized reviewed CLI, chart, Calico and digest-pinned kind node versions.

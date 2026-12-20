@@ -26,3 +26,15 @@ argocd-password.txt
 site/
 .venv/
 **/__pycache__/
+
+# Nested state/variable files and publishing credentials are never image assets.
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/*.tfvars
+**/*.tfvars.json
+**/.env
+**/.env.*
+**/.pypirc
+.pypirc
+dist/
