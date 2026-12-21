@@ -1131,6 +1131,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#audit-privacy-and-container-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit privacy and container coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1273,6 +1284,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#audit-privacy-and-container-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit privacy and container coverage
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1390,6 +1412,14 @@
 </tr>
 </tbody>
 </table>
+<h2 id="audit-privacy-and-container-coverage">Audit privacy and container coverage<a class="headerlink" href="#audit-privacy-and-container-coverage" title="Permanent link">&para;</a></h2>
+<p>The local kind audit policy records Secret and ConfigMap operations at Metadata
+level, excluding request/response bodies. Existing audit files are not retroactively
+redacted; upgrading configuration requires an explicitly planned cluster change.</p>
+<p>Container admission checks include regular, init and ephemeral containers. Native
+CEL policies also match <code>pods/ephemeralcontainers</code> updates. Ephemeral containers
+are excluded from resource-request/limit requirements because Kubernetes prohibits
+those fields on ephemeral containers. Other security restrictions still apply.</p>
 
 
 
