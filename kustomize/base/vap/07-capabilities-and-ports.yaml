@@ -1,4 +1,3 @@
-# Pod Security Standards (Restricted) — Drop ALL capabilities & disallow privileged ports (<1024)
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -7,20 +6,41 @@ spec:
   failurePolicy: Fail
   matchConstraints:
     resourceRules:
-      - apiGroups: [""]
-        apiVersions: ["v1"]
-        operations: ["CREATE", "UPDATE"]
-        resources: ["pods"]
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+      - pods/ephemeralcontainers
   validations:
-    - expression: |
-        !has(object.spec.containers) || object.spec.containers.all(c,
-          has(c.securityContext) && has(c.securityContext.capabilities) &&
-          has(c.securityContext.capabilities.drop) &&
-          c.securityContext.capabilities.drop.exists(d, d == "ALL")
-        )
-      message: "[CEL:drop-all-capabilities] Containers must drop ALL capabilities (securityContext.capabilities.drop: ['ALL']). Remediation: run 'make harden FILE=<manifest>'."
-    - expression: |
-        !has(object.spec.containers) || object.spec.containers.all(c,
-          !has(c.ports) || c.ports.all(p, !has(p.containerPort) || p.containerPort >= 1024)
-        )
-      message: "[CEL:privileged-ports] Containers cannot bind privileged ports < 1024. Remediation: bind port >= 1024 (e.g. 8080) and expose via a Service."
+  - expression: "!has(object.spec.containers) || object.spec.containers.all(c,\n  has(c.securityContext) && has(c.securityContext.capabilities)\
+      \ &&\n  has(c.securityContext.capabilities.drop) &&\n  c.securityContext.capabilities.drop.exists(d, d ==\
+      \ \"ALL\")\n)\n"
+    message: '[CEL:drop-all-capabilities] Containers must drop ALL capabilities (securityContext.capabilities.drop:
+      [''ALL'']). Remediation: run ''make harden FILE=<manifest>''.'
+  - expression: "!has(object.spec.containers) || object.spec.containers.all(c,\n  !has(c.ports) || c.ports.all(p,\
+      \ !has(p.containerPort) || p.containerPort >= 1024)\n)\n"
+    message: '[CEL:privileged-ports] Containers cannot bind privileged ports < 1024. Remediation: bind port >= 1024
+      (e.g. 8080) and expose via a Service.'
+  - expression: "!has(object.spec.initContainers) || object.spec.initContainers.all(c,\n  has(c.securityContext)\
+      \ && has(c.securityContext.capabilities) &&\n  has(c.securityContext.capabilities.drop) &&\n  c.securityContext.capabilities.drop.exists(d,\
+      \ d == \"ALL\")\n)\n"
+    message: '[CEL:drop-all-capabilities] Containers must drop ALL capabilities (securityContext.capabilities.drop:
+      [''ALL'']). Remediation: run ''make harden FILE=<manifest>''.'
+  - expression: "!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(c,\n  has(c.securityContext)\
+      \ && has(c.securityContext.capabilities) &&\n  has(c.securityContext.capabilities.drop) &&\n  c.securityContext.capabilities.drop.exists(d,\
+      \ d == \"ALL\")\n)\n"
+    message: '[CEL:drop-all-capabilities] Containers must drop ALL capabilities (securityContext.capabilities.drop:
+      [''ALL'']). Remediation: run ''make harden FILE=<manifest>''.'
+  - expression: "!has(object.spec.initContainers) || object.spec.initContainers.all(c,\n  !has(c.ports) || c.ports.all(p,\
+      \ !has(p.containerPort) || p.containerPort >= 1024)\n)\n"
+    message: '[CEL:privileged-ports] Containers cannot bind privileged ports < 1024. Remediation: bind port >= 1024
+      (e.g. 8080) and expose via a Service.'
+  - expression: "!has(object.spec.ephemeralContainers) || object.spec.ephemeralContainers.all(c,\n  !has(c.ports)\
+      \ || c.ports.all(p, !has(p.containerPort) || p.containerPort >= 1024)\n)\n"
+    message: '[CEL:privileged-ports] Containers cannot bind privileged ports < 1024. Remediation: bind port >= 1024
+      (e.g. 8080) and expose via a Service.'

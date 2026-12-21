@@ -42,3 +42,6 @@ spec:
         input_containers[c] {
           c := input.review.object.spec.containers[_]
         }
+        input_containers[c] {
+          c := input.review.object.spec.initContainers[_]
+        }

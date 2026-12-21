@@ -49,3 +49,14 @@ These are intentional, documented decisions — not vulnerabilities:
 | Permissive allowed-repos list | Bundled examples need public registries | `gatekeeper/constraints/allowed-repos-constraint.yaml` |
 | `local-path-storage` excluded from constraints | Kind dynamic volume provisioner helper pod requires hostPath | `docs/architecture.md` |
 | `external-secrets` excluded from constraints | External Secrets Operator webhook and cert-controller require system permissions | `docs/architecture.md` |
+
+## Audit privacy and container coverage
+
+The local kind audit policy records Secret and ConfigMap operations at Metadata
+level, excluding request/response bodies. Existing audit files are not retroactively
+redacted; upgrading configuration requires an explicitly planned cluster change.
+
+Container admission checks include regular, init and ephemeral containers. Native
+CEL policies also match `pods/ephemeralcontainers` updates. Ephemeral containers
+are excluded from resource-request/limit requirements because Kubernetes prohibits
+those fields on ephemeral containers. Other security restrictions still apply.

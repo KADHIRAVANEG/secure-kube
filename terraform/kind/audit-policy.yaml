@@ -1,16 +1,15 @@
-# CIS Kubernetes Benchmark 3.2.x — minimal audit policy
-# Logs request metadata for everything, full request/response body
-# for secrets/configmaps/RBAC changes (high-value security events).
+# Audit identity, operation and object metadata without logging Secret values.
+# ConfigMaps can also contain credentials; omit their bodies as well.
 apiVersion: audit.k8s.io/v1
 kind: Policy
 rules:
-  - level: RequestResponse
+  - level: Metadata
     resources:
       - group: ""
         resources: ["secrets", "configmaps"]
+  - level: RequestResponse
+    resources:
       - group: "rbac.authorization.k8s.io"
         resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
-
   - level: Metadata
-    omitStages:
-      - "RequestReceived"
+    omitStages: ["RequestReceived"]
