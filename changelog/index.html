@@ -1142,6 +1142,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#signature-verification-22-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature verification — 22 December 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#170rc1-publishing-candidate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1429,6 +1440,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#signature-verification-22-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature verification — 22 December 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#170rc1-publishing-candidate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1694,6 +1716,13 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="signature-verification-22-december-2026">Signature verification — 22 December 2026<a class="headerlink" href="#signature-verification-22-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Replace the annotation-only signature warning with opt-in Sigstore Policy Controller enforcement.</li>
+<li>Restrict release trust to the GitHub Actions issuer and this repository's tagged release workflow.</li>
+<li>Add a separately scoped installer, disposable-cluster CI and live signed/unsigned/init/ephemeral admission tests.</li>
+<li>Clarify that signatures and SBOM attestations do not establish a SLSA assurance level.</li>
+</ul>
 <h2 id="170rc1-publishing-candidate">1.7.0rc1 — Publishing candidate<a class="headerlink" href="#170rc1-publishing-candidate" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Add installable CLI wheel/source distributions with explicit cluster targeting.</li>
@@ -1721,7 +1750,7 @@ Versioning follows <a href="https://semver.org/">Semantic Versioning</a>.</p>
 <ul>
 <li><strong>Automated Offensive Assault Gate in CI (<code>make attack</code>)</strong>: Integrated the 8-vector security assault simulator into <code>.github/workflows/ci.yaml</code> as an automated gate. The workflow verifies that 8/8 real-world cyber attack scenarios (privilege escalation, host escapes, hostNetwork MITM, untrusted registry supply chain, privileged port hijacking, memory exhaustion DoS, Calico lateral pivoting, and Falco eBPF runtime exploitation) are actively blocked or detected with a 100% defense score, failing the build on any breach.</li>
 <li><strong>Active Threat Termination &amp; Zero-Trust Pod Quarantine (Falco Talon)</strong>: Integrated <a href="https://github.com/falcosecurity/falco-talon">Falco Talon</a> v0.3.0 response engine into the runtime defense layer. Wired FalcoSidekick to stream security events directly to Talon (<code>http://falco-talon:2803</code>). Configured automated <code>kubernetes:terminate</code> to immediately SIGKILL containers spawning unauthorized shells (<code>Terminal shell in container</code>) and <code>kubernetes:label</code> to quarantine suspicious pods with zero-trust isolation. Added <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/helm/falco-talon-values.yaml"><code>helm/falco-talon-values.yaml</code></a>, verification test <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/test-active-defense.sh"><code>scripts/test-active-defense.sh</code></a>, and targets <code>make talon</code> and <code>make test-active-defense</code>.</li>
-<li><strong>SLSA Level 3 Supply-Chain Attestation &amp; SPDX SBOM Generation</strong>: Upgraded release pipeline to full SLSA Level 3 compliance using Anchore Syft to automatically generate an SPDX-JSON Software Bill of Materials (SBOM) for multi-arch releases. Attached the cryptographic SBOM to GHCR and Docker Hub images via Sigstore Cosign in-toto attestation (<code>cosign attest --predicate sbom.spdx.json --type spdx</code>). Added consumer verification script <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/verify-sbom.sh"><code>scripts/verify-sbom.sh</code></a> and target <code>make verify-sbom</code>.</li>
+<li><strong>SLSA Level 3 Supply-Chain Attestation &amp; SPDX SBOM Generation</strong>: Historical release note correction: SBOM signing alone did not establish SLSA Level 3 compliance. Used Anchore Syft to automatically generate an SPDX-JSON Software Bill of Materials (SBOM) for multi-arch releases. Attached the cryptographic SBOM to GHCR and Docker Hub images via Sigstore Cosign in-toto attestation (<code>cosign attest --predicate sbom.spdx.json --type spdx</code>). Added consumer verification script <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/scripts/verify-sbom.sh"><code>scripts/verify-sbom.sh</code></a> and target <code>make verify-sbom</code>.</li>
 <li><strong>Interactive Documentation Portal (Material for MkDocs &amp; GitHub Pages)</strong>: Created a full documentation website configured via <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/mkdocs.yml"><code>mkdocs.yml</code></a> using Material for MkDocs with dark/light mode toggle, instant navigation, and search. Deployed automatically to GitHub Pages at <a href="https://kadhiravaneg.github.io/secure-kube/">https://kadhiravaneg.github.io/secure-kube/</a> via <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/.github/workflows/docs.yaml"><code>.github/workflows/docs.yaml</code></a>. Added local preview targets <code>make docs-serve</code> and <code>make docs-build</code>.</li>
 </ul>
 <hr />
@@ -1762,7 +1791,7 @@ Versioning follows <a href="https://semver.org/">Semantic Versioning</a>.</p>
 <li>Multi-node cluster health overview (<code>terminal-cluster-status.png</code>)</li>
 <li><strong>Operations Runbook</strong>: Added comprehensive day-2 guide <a href="../operations-guide/"><code>docs/operations-guide.md</code></a> covering dashboard authentication, compliant workload authoring, live threat simulation, and troubleshooting runbooks.</li>
 <li><strong>Reference Multi-Tier Architecture</strong>: Consolidated full-stack reference deployment at <a href="https://github.com/KADHIRAVANEG/secure-kube/blob/main/examples/three-tier-app.yaml"><code>examples/three-tier-app.yaml</code></a> demonstrating ingress, cross-tier egress, and database isolation under default-deny.</li>
-<li><strong>Cosign Supply-Chain Enforcement</strong>: Added 9th Gatekeeper constraint template and constraint for cryptographic image signature verification (<code>require-signed-images</code>).</li>
+<li><strong>Cosign Supply-Chain Enforcement</strong>: Historical implementation used an annotation-only warning (<code>require-signed-images</code>), not cryptographic verification; replaced by Sigstore Policy Controller.</li>
 <li><strong>Dashboard Make Targets</strong>: Added <code>make dashboard-argocd</code>, <code>make dashboard-grafana</code>, and <code>make dashboard-prometheus</code> targets for one-command browser access.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
