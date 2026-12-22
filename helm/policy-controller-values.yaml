@@ -1,0 +1,5 @@
+# Explicit enforcement defaults. Namespace opt-in remains required.
+webhook:
+  failurePolicy: Fail
+  configData:
+    no-match-policy: deny

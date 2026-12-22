@@ -1,0 +1,13 @@
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: securekube-release-images
+spec:
+  images:
+    - glob: ghcr.io/kadhiravaneg/secure-kube@sha256:*
+    - glob: index.docker.io/joker53/secure-kube@sha256:*
+  authorities:
+    - keyless:
+        identities:
+          - issuer: https://token.actions.githubusercontent.com
+            subjectRegExp: '^https://github\.com/KADHIRAVANEG/secure-kube/\.github/workflows/release\.yaml@refs/tags/v[0-9].*$'

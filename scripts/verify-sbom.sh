@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# SecureKube Software Supply-Chain & Attestation Verifier (SLSA Level 3)
+# SecureKube Software Supply-Chain & Attestation Verifier
 # Cryptographically validates container image signatures and retrieves the
 # tamper-proof SPDX Software Bill of Materials (SBOM) using Sigstore Cosign.
 set -euo pipefail
 
 IMAGE="${1:-ghcr.io/kadhiravaneg/secure-kube:latest}"
-REPO_REGEX="https://github.com/KADHIRAVANEG/secure-kube/.*"
+REPO_REGEX='^https://github\.com/KADHIRAVANEG/secure-kube/\.github/workflows/release\.yaml@refs/tags/v[0-9].*$'
 OIDC_ISSUER="https://token.actions.githubusercontent.com"
 
 RED='\033[0;31m'
@@ -17,7 +17,7 @@ BOLD='\033[1m'
 NC='\033[0m'
 
 echo -e "${BOLD}${CYAN}========================================================================${NC}"
-echo -e "${BOLD}${CYAN}     SecureKube Supply-Chain Attestation & SBOM Verification (SLSA 3)   ${NC}"
+echo -e "${BOLD}${CYAN}     SecureKube Supply-Chain Attestation & SBOM Verification    ${NC}"
 echo -e "${BOLD}${CYAN}========================================================================${NC}"
 echo -e "Target Image:        ${BOLD}${IMAGE}${NC}"
 echo -e "OIDC Trust Domain:   ${OIDC_ISSUER}"
@@ -48,7 +48,7 @@ echo -e "  ${BLUE}Issuer:${NC} GitHub Actions OIDC"
 echo ""
 
 # 3. Verify and Extract SPDX SBOM Attestation
-echo -e "${BOLD}[Step 2/2] Verifying and Extracting SLSA Level 3 SPDX SBOM Attestation...${NC}"
+echo -e "${BOLD}[Step 2/2] Verifying and Extracting SPDX SBOM Attestation...${NC}"
 ATTEST_OUT=$(cosign verify-attestation \
   --type spdx \
   --certificate-identity-regexp="${REPO_REGEX}" \
@@ -68,6 +68,6 @@ fi
 
 echo ""
 echo -e "${BOLD}${CYAN}========================================================================${NC}"
-echo -e "${BOLD}${GREEN}✓ SUPPLY CHAIN INTEGRITY CONFIRMED (SLSA LEVEL 3 COMPLIANT)${NC}"
-echo -e "Zero unauthorized tampering detected. Image provenance verified."
+echo -e "${BOLD}${GREEN}✓ SUPPLY CHAIN INTEGRITY CONFIRMED${NC}"
+echo -e "Zero unauthorized tampering detected. Signature and SPDX attestation verified; no SLSA level is asserted."
 echo -e "${BOLD}${CYAN}========================================================================${NC}"

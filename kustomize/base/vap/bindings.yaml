@@ -13,7 +13,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -27,7 +27,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -41,7 +41,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -55,7 +55,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -69,7 +69,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -83,7 +83,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -97,7 +97,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
@@ -111,4 +111,4 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+          values: ["kube-system", "gatekeeper-system", "falco", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]

@@ -68,7 +68,7 @@ The first pass only blocked root/privileged/writable-rootfs — a real attacker 
 | `require-resources` | noisy-neighbor DoS from unbounded pods |
 | `allowed-repos` | pulling arbitrary/untrusted images |
 | `capabilities-and-ports` | capability creep and binding privileged ports like a root process |
-| `require-signed-images` | untrusted supply-chain deployments lacking Cosign cryptographic signatures |
+| Sigstore Policy Controller (opt-in) | Images lacking a registry signature from the trusted release workflow |
 
 This provides comprehensive admission hardening — combined with per-workload egress NetworkPolicies and Falco eBPF runtime observability.
 

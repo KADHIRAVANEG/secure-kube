@@ -1,0 +1,49 @@
+name: Signature admission lab
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'sigstore/**'
+      - 'versions.env'
+      - 'helm/policy-controller-values.yaml'
+      - 'scripts/*signature*'
+      - '.github/workflows/signatures.yaml'
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      KUBE_CONTEXT: kind-securekube-signatures-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install reviewed tools
+        run: |
+          ./scripts/install-tools.sh "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/signature-lab.kubeconfig" >> "$GITHUB_ENV"
+      - name: Create disposable cluster
+        run: |
+          source versions.env
+          kind create cluster --name securekube-signatures-ci --kubeconfig "$KUBECONFIG" --image "$KIND_NODE_IMAGE" --wait 180s
+      - name: Install real verifier
+        run: ./scripts/install-signature-policy.sh
+      - name: Test registry signature enforcement
+        run: |
+          python scripts/test-signature-admission.py --kubeconfig "$KUBECONFIG" --context "$KUBE_CONTEXT" | tee signature-results.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signature-admission-results
+          path: signature-results.log
+          if-no-files-found: ignore
+      - name: Remove disposable cluster
+        if: always()
+        run: kind delete cluster --name securekube-signatures-ci --kubeconfig "$KUBECONFIG"

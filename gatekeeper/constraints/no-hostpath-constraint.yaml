@@ -7,5 +7,5 @@ spec:
     kinds:
       - apiGroups: [""]
         kinds: ["Pod"]
-    excludedNamespaces: ["kube-system", "gatekeeper-system", "falco", "calico-system", "argocd", "monitoring", "local-path-storage", "external-secrets"]
+    excludedNamespaces: ["kube-system", "gatekeeper-system", "falco", "calico-system", "argocd", "monitoring", "local-path-storage", "external-secrets", "cosign-system"]
   enforcementAction: deny

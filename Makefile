@@ -60,7 +60,7 @@ gatekeeper: ## Step 4: Install OPA Gatekeeper + all constraint templates + const
 	@echo "→ Waiting for CRDs to register..."
 	sleep 8
 	kubectl apply -f gatekeeper/constraints/
-	@echo "→ Gatekeeper installed — 8 deny constraints and 1 signature audit constraint: no-root, no-privileged, readonly-rootfs, no-hostpath, no-host-namespaces, require-resources, allowed-repos, capabilities-and-ports, require-signed-images"
+	@echo "→ Gatekeeper installed — 8 deny constraints: no-root, no-privileged, readonly-rootfs, no-hostpath, no-host-namespaces, require-resources, allowed-repos, capabilities-and-ports"
 
 falco: ## Step 5: Install Falco for runtime threat detection + audit logging
 ifeq ($(strip $(ENABLE_FALCO)),true)
@@ -180,7 +180,7 @@ attack: ## Simulate 8 real-world cyber attacks and verify defense
 test-active-defense: ## Verify Falco alert, Talon action and original pod deletion
 	./scripts/test-active-defense.sh
 
-verify-sbom: ## Verify container image signature and SLSA Level 3 SPDX SBOM (usage: make verify-sbom [IMAGE=...])
+verify-sbom: ## Verify container image signature and SPDX SBOM attestation (usage: make verify-sbom [IMAGE=...])
 	./scripts/verify-sbom.sh $(if $(IMAGE),$(IMAGE),ghcr.io/kadhiravaneg/secure-kube:latest)
 
 doctor: ## Check tool versions, Docker, and configuration before deployment
@@ -297,3 +297,7 @@ destroy: ## Tear down the cluster and all resources
 	@echo "→ Cluster destroyed"
 
 clean: destroy ## Alias for destroy
+
+.PHONY: signature-policy
+signature-policy: ## Install Sigstore verification (requires KUBECONFIG and KUBE_CONTEXT)
+	./scripts/install-signature-policy.sh

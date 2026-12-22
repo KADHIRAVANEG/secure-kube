@@ -293,7 +293,7 @@ securekube/
 ├── gatekeeper/
 │   ├── constraint-templates/        Rego: no-root, no-privileged, readonly-rootfs,
 │   │                                 no-hostpath, no-host-namespaces, require-resources,
-│   │                                 allowed-repos, capabilities-and-ports, require-signed-images
+│   │                                 allowed-repos, capabilities-and-ports
 │   └── constraints/                 activation of each template cluster-wide
 ├── .sops.yaml                       SOPS encryption configuration & Age recipient rules
 ├── gitops/
@@ -336,7 +336,7 @@ securekube/
 │   ├── active-defense.md            eBPF Falco Talon automated response & pod quarantine guide
 │   ├── networking.md                zero-trust microsegmentation & Calico policies
 │   ├── secrets.md                   dual secret management: SOPS+Age and External Secrets Operator
-│   ├── supply-chain.md              SLSA Level 3 supply-chain integrity, Cosign & Syft SPDX SBOMs
+│   ├── supply-chain.md              Sigstore signature enforcement, Cosign & SPDX SBOMs
 │   ├── cloud/                       AWS EKS and GCP GKE CIS-hardened deployment runbooks
 │   └── screenshots/                 live UI & terminal verification captures
 ├── mkdocs.yml                       Material for MkDocs portal configuration
@@ -407,7 +407,7 @@ securekube/
 - [x] Hardened GCP GKE Terraform module (Datapath V2 eBPF, Shielded Nodes, Workload Identity)
 - [x] Automated Offensive Assault in CI (`make attack` as a required gate in `.github/workflows/ci.yaml`)
 - [x] Active Threat Termination & Pod Quarantine via Falco Talon (`make talon`, `make test-active-defense`)
-- [x] SLSA Level 3 Supply-Chain Attestation & SPDX SBOM via Syft + Cosign (`make verify-sbom`)
+- [x] Signed SPDX SBOM attestation via Syft + Cosign (`make verify-sbom`)
 - [x] Interactive Documentation Portal via Material for MkDocs deployed to GitHub Pages (`kadhiravaneg.github.io/secure-kube`)
 
 ## Compatibility baseline
@@ -441,3 +441,10 @@ securekube --version
 
 See [publishing and registry setup](docs/publishing.md) for PyPI trusted publishing,
 GitHub Releases, GHCR, Docker Hub, Terraform Registry and Artifact Hub instructions.
+
+### Optional signature admission
+
+`make signature-policy` installs Sigstore Policy Controller using an explicitly
+provided `KUBECONFIG` and `KUBE_CONTEXT`. Enable enforcement deliberately on selected
+workload namespaces. See [the signature policy guide](docs/supply-chain.md).
+Pod annotations do not establish that an image is signed.
