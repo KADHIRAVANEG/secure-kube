@@ -56,7 +56,7 @@ def main():
             readme.write_text(
                 f"# {name}\n\nStandalone SecureKube module export, version {__version__}.\n\n"
                 + (
-                    "Requires local Docker, kind and kubectl. Creates/deletes a local cluster; inspect plans before applying.\n\n"
+                    "Requires local Docker, kind and kubectl. Set an absolute KUBECONFIG and KUBE_CONTEXT=kind-<cluster_name>. Creates/deletes a local cluster; inspect plans before applying.\n\n"
                     if module == "kind"
                     else "Cloud deployment has not been integration-tested in this release. Supply provider configuration in the calling root module.\n\n"
                 )

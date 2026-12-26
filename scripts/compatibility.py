@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -238,7 +239,35 @@ def doctor(cluster: bool = False) -> int:
     print(f"New-cluster image: {pins['KIND_NODE_IMAGE']}")
     if cluster:
         try:
-            result = run(["kubectl", "--request-timeout=10s", "version", "-o", "json"])
+            config, context = (
+                os.environ.get("KUBECONFIG", ""),
+                os.environ.get("KUBE_CONTEXT", ""),
+            )
+            if (
+                not config
+                or not context
+                or not Path(config).is_absolute()
+                or not Path(config).is_file()
+            ):
+                raise ValueError("Set an absolute KUBECONFIG and explicit KUBE_CONTEXT")
+            selected = run(
+                ["kubectl", "--kubeconfig", config, "config", "current-context"]
+            )
+            if selected.returncode or selected.stdout.strip() != context:
+                raise ValueError("kubeconfig current context differs from KUBE_CONTEXT")
+            result = run(
+                [
+                    "kubectl",
+                    "--kubeconfig",
+                    config,
+                    "--context",
+                    context,
+                    "--request-timeout=10s",
+                    "version",
+                    "-o",
+                    "json",
+                ]
+            )
             if result.returncode:
                 errors.append("Current Kubernetes context is unreachable")
             else:

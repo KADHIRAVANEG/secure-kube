@@ -12,6 +12,8 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      KUBE_CONTEXT: kind-securekube
     steps:
       - uses: actions/checkout@v4
 
@@ -21,6 +23,7 @@ jobs:
 
       - name: Install reviewed tooling (verified checksums)
         run: |
+          echo "KUBECONFIG=$RUNNER_TEMP/securekube.kubeconfig" >> "$GITHUB_ENV"
           ./scripts/install-tools.sh "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           python3 -m pip install -r requirements-tools.txt

@@ -374,25 +374,39 @@ class TalonIncompleteReferenceTests(unittest.TestCase):
         self.assertIsNone(self.matches(self.event(), marker=None))
         self.assertIsNone(self.matches(self.event(), marker="securekube-runtime-other"))
         event = self.event()
-        event["message"] = event["message"].replace("securekube-runtime-test", "securekube-runtime-test-extra")
+        event["message"] = event["message"].replace(
+            "securekube-runtime-test", "securekube-runtime-test-extra"
+        )
         self.assertIsNone(self.matches(event))
 
     def test_exact_namespace_pod_and_termination_output_are_required(self):
-        for text in ("Namespace: default", "Pod: probe-runtime", 'Output: the pod "probe-runtime" in the namespace "default" has been terminated'):
+        for text in (
+            "Namespace: default",
+            "Pod: probe-runtime",
+            'Output: the pod "probe-runtime" in the namespace "default" has been terminated',
+        ):
             with self.subTest(text=text):
                 event = self.event()
                 event["message"] = event["message"].replace(text, text + "-other")
                 self.assertIsNone(self.matches(event))
 
     def test_message_never_overrides_conflicting_object_identity(self):
-        for key, value in (("name", "another-pod"), ("uid", "replacement-uid"), ("namespace", "another-namespace")):
+        for key, value in (
+            ("name", "another-pod"),
+            ("uid", "replacement-uid"),
+            ("namespace", "another-namespace"),
+        ):
             with self.subTest(key=key):
                 event = self.event()
                 event["involvedObject"][key] = value
                 self.assertIsNone(self.matches(event))
 
     def test_incomplete_reference_still_requires_fresh_success_from_talon(self):
-        for update in ({"eventTime": (NOW-dt.timedelta(seconds=1)).isoformat()}, {"reason": "falco-talon:action:kubernetes:terminate:failure"}, {"source": {"component": "other-controller"}}):
+        for update in (
+            {"eventTime": (NOW - dt.timedelta(seconds=1)).isoformat()},
+            {"reason": "falco-talon:action:kubernetes:terminate:failure"},
+            {"source": {"component": "other-controller"}},
+        ):
             with self.subTest(update=update):
                 event = self.event()
                 event.update(update)
@@ -574,6 +588,9 @@ class ActiveDefenseTests(unittest.TestCase):
 
 
 class ReportingTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(probes, "require_target"))
+
     def test_console_and_jsonl_record_match_and_append(self):
         with tempfile.TemporaryDirectory() as temp:
             report = Path(temp) / "results.jsonl"
@@ -639,6 +656,7 @@ class ReportingTests(unittest.TestCase):
 
 class ExecutionTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(probes, "require_target"))
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))
 
     def test_pod_uid_is_captured_from_create_response(self):
@@ -711,12 +729,14 @@ class SimulatorIntegrationTests(unittest.TestCase):
         self.directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (self.directory / "kubectl").write_text(
             "#!/bin/sh\n"
+            'while [ "$1" = --kubeconfig ] || [ "$1" = --context ]; do shift 2; done\n'
             'if [ "$1" = apply ]; then cat >/dev/null; '
             'echo "$ADMISSION_OUTPUT" >&2; exit "$ADMISSION_STATUS"; fi\n'
             "echo test-context\n"
         )
         (self.directory / "python3").write_text(
             "#!/bin/sh\n"
+            'case "$1" in *cluster-command.py) exec "$REAL_PYTHON" "$@";; esac\n'
             'if [ "$2" = record ]; then exec "$REAL_PYTHON" "$@"; fi\n'
             'if [ "$2" = network ]; then code=$NETWORK_STATUS; else code=$RUNTIME_STATUS; fi\n'
             'if [ "$code" = 0 ]; then status=PASS; else status=FAIL; fi\n'
@@ -742,6 +762,8 @@ class SimulatorIntegrationTests(unittest.TestCase):
                 **os.environ,
                 "PATH": f"{self.directory}:{os.environ['PATH']}",
                 "REAL_PYTHON": sys.executable,
+                "KUBECONFIG": str(self.directory / "results.jsonl"),
+                "KUBE_CONTEXT": "test-context",
                 "NETWORK_STATUS": str(network),
                 "RUNTIME_STATUS": str(runtime),
                 "ADMISSION_STATUS": str(admission_status),

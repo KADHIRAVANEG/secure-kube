@@ -4,6 +4,9 @@
 # supply chain attacks, lateral pivoting, and runtime exploitation) and verifies
 # that Gatekeeper, Calico, and Falco actively block or detect every threat.
 set -uo pipefail
+SECUREKUBE_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$SECUREKUBE_SCRIPT_DIR/scoped-bin:$PATH"
+kubectl config current-context >/dev/null || exit 1
 
 NAMESPACE="default"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

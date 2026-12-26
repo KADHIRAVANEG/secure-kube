@@ -1,3 +1,4 @@
+SHELL := $(CURDIR)/scripts/scoped-shell.sh
 include versions.env
 include config.env
 export
@@ -254,7 +255,7 @@ bench: ## Step 6: Run kube-bench and report the CIS score
 
 status: ## Show health of every SecureKube component
 	@echo "== Cluster =="
-	@kubectl cluster-info --context kind-$(CLUSTER_NAME) 2>/dev/null || echo "  not running"
+	@kubectl cluster-info 2>/dev/null || echo "  not running"
 	@echo ""
 	@echo "== Gatekeeper =="
 	@kubectl get pods -n gatekeeper-system 2>/dev/null || echo "  not installed"
@@ -301,3 +302,21 @@ clean: destroy ## Alias for destroy
 .PHONY: signature-policy
 signature-policy: ## Install Sigstore verification (requires KUBECONFIG and KUBE_CONTEXT)
 	./scripts/install-signature-policy.sh
+
+.PHONY: check-target check-kind-target
+check-target: ## Validate explicit kubeconfig/context without contacting the API server
+	@kubectl config current-context >/dev/null
+
+check-kind-target:
+	@test -n "$$KUBECONFIG" || { echo 'Set an absolute KUBECONFIG' >&2; exit 1; }
+	@case "$$KUBECONFIG" in /*) ;; *) echo 'KUBECONFIG must be absolute' >&2; exit 1 ;; esac
+	@test "$$KUBE_CONTEXT" = "kind-$$CLUSTER_NAME" || { echo 'KUBE_CONTEXT must match CLUSTER_NAME' >&2; exit 1; }
+	@if test -s "$$KUBECONFIG"; then kubectl config current-context >/dev/null; fi
+
+cluster: check-kind-target
+destroy: check-target check-kind-target
+policies gatekeeper falco talon argocd observability test attack test-active-defense \
+secrets-apply secrets-eso generate-network-policy vap status logs clean-logs dashboard \
+dashboard-argocd dashboard-grafana dashboard-prometheus sync-policies sync-rbac \
+sync-pod-security sync-gatekeeper sync-helm-apps sync-observability sync-all bench \
+signature-policy: check-target

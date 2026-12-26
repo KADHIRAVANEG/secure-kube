@@ -68,7 +68,22 @@ class Probes:
     def kubectl(self, *args: str, payload: Any = None) -> str:
         try:
             result = subprocess.run(
-                ["kubectl", "--request-timeout=10s", *args],
+                [
+                    "kubectl",
+                    *(
+                        [
+                            "--kubeconfig",
+                            os.environ["KUBECONFIG"],
+                            "--context",
+                            os.environ["KUBE_CONTEXT"],
+                        ]
+                        if os.environ.get("KUBE_CONTEXT")
+                        and os.environ.get("KUBECONFIG")
+                        else []
+                    ),
+                    "--request-timeout=10s",
+                    *args,
+                ],
                 input=json.dumps(payload) if payload is not None else None,
                 capture_output=True,
                 text=True,
@@ -421,7 +436,11 @@ class Probes:
             )
             response = (
                 matching_talon_event(
-                    events["items"], self.namespace, name, uid, since,
+                    events["items"],
+                    self.namespace,
+                    name,
+                    uid,
+                    since,
                     marker=f"securekube-runtime-{self.run_id}",
                 )
                 or response
@@ -437,7 +456,8 @@ class Probes:
                     talon_event_uid=response["metadata"]["uid"],
                     talon_target_uid=response["involvedObject"].get("uid"),
                     talon_target_reference=(
-                        "involvedObject" if response["involvedObject"].get("name")
+                        "involvedObject"
+                        if response["involvedObject"].get("name")
                         else "message-and-command-marker"
                     ),
                     original_pod_absent=True,
@@ -464,6 +484,17 @@ class Probes:
             result = subprocess.run(
                 [
                     "kubectl",
+                    *(
+                        [
+                            "--kubeconfig",
+                            os.environ["KUBECONFIG"],
+                            "--context",
+                            os.environ["KUBE_CONTEXT"],
+                        ]
+                        if os.environ.get("KUBE_CONTEXT")
+                        and os.environ.get("KUBECONFIG")
+                        else []
+                    ),
                     "--request-timeout=10s",
                     "exec",
                     "-i",
@@ -515,14 +546,18 @@ def matching_talon_event(
             # message still carries exact target lines and the triggering
             # command. Require all three plus the fresh timestamp in that case.
             lines = event.get("message", "").splitlines()
-            event_line = next((line for line in lines if line.startswith("Event: ")), "")
+            event_line = next(
+                (line for line in lines if line.startswith("Event: ")), ""
+            )
             message_target = (
                 not target.get("name")
                 and marker is not None
                 and f"Namespace: {namespace}" in lines
                 and f"Pod: {name}" in lines
-                and f'Output: the pod "{name}" in the namespace "{namespace}" has been terminated' in lines
-                and re.search(rf"(?<![\w-]){re.escape(marker)}(?![\w-])", event_line) is not None
+                and f'Output: the pod "{name}" in the namespace "{namespace}" has been terminated'
+                in lines
+                and re.search(rf"(?<![\w-]){re.escape(marker)}(?![\w-])", event_line)
+                is not None
             )
             timestamp = (
                 event.get("eventTime")
@@ -603,6 +638,26 @@ def record_result(
     print(encoded)
 
 
+def require_target(parser):
+    config = os.environ.get("KUBECONFIG", "")
+    context = os.environ.get("KUBE_CONTEXT", "")
+    if (
+        not config
+        or not context
+        or not Path(config).is_absolute()
+        or not Path(config).is_file()
+    ):
+        parser.error("Set an absolute KUBECONFIG and explicit KUBE_CONTEXT")
+    check = subprocess.run(
+        ["kubectl", "--kubeconfig", config, "config", "current-context"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if check.returncode or check.stdout.strip() != context:
+        parser.error("kubeconfig current context differs from KUBE_CONTEXT")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -623,6 +678,8 @@ def main() -> int:
     args = parser.parse_args()
     if not 1 <= args.timeout <= 300:
         parser.error("--timeout must be between 1 and 300 seconds")
+    if args.probe != "record":
+        require_target(parser)
     probes = Probes(args.namespace, args.timeout)
     status = 0
     message = "Check completed with the required evidence"

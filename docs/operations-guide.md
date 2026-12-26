@@ -8,6 +8,9 @@ A practical operational guide for deploying, managing, inspecting, and troublesh
 
 SecureKube orchestrates cluster deployment using Terraform and Make. All underlying operations run locally inside Docker via Kind.
 
+Before cluster operations, set an absolute `KUBECONFIG` and matching `KUBE_CONTEXT`.
+Use a separate checkout/state for each lab; see [explicit targeting](#explicit-cluster-targeting).
+
 ### Essential Commands
 
 | Command | Action | Expected Output |
@@ -376,3 +379,36 @@ cd terraform/gke
 terraform init
 terraform apply -var="cluster_name=prod-securekube"
 ```
+
+## Explicit cluster targeting
+
+Cluster operations now require both settings. Use a dedicated file and the exact
+context stored in that file:
+
+```sh
+export KUBECONFIG=/absolute/path/to/my-lab.kubeconfig
+export KUBE_CONTEXT=kind-my-lab
+make policies
+make test
+```
+
+For a new local cluster, choose a new name and a new kubeconfig path:
+
+```sh
+export KUBECONFIG=/absolute/path/to/new-lab.kubeconfig
+export KUBE_CONTEXT=kind-new-lab
+make cluster CLUSTER_NAME=new-lab
+```
+
+Creation writes only that kubeconfig. An existing nonempty file must already select
+the expected context. Deployment, cleanup and tests reject a missing target,
+conflicting command override, or mismatched current context. The commands pass the
+selected file and context explicitly and never switch your default context.
+`make destroy CLUSTER_NAME=new-lab` requires the same target settings. Terraform
+state must also belong to that lab: use separate state/checkouts for separate labs.
+
+Offline commands such as lint, chart rendering, manifest hardening and offline
+policy tests do not require a cluster. Registry signing/verification and local
+secret encryption also remain independent of kubeconfig. Direct probe scripts
+require these environment settings; the installed `securekube` CLI continues to
+accept `--kubeconfig` and `--context` explicitly.

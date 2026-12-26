@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Explicitly scoped, opt-in installation. Never changes the caller's context.
 set -euo pipefail
+SECUREKUBE_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$SECUREKUBE_SCRIPT_DIR/scoped-bin:$PATH"
+kubectl config current-context >/dev/null || exit 1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck disable=SC1091
 source "$ROOT/versions.env"

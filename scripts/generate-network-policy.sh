@@ -4,6 +4,9 @@
 # a least-privilege NetworkPolicy for any workload, pre-configured with DNS egress
 # and verified dependency rules.
 set -euo pipefail
+SECUREKUBE_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$SECUREKUBE_SCRIPT_DIR/scoped-bin:$PATH"
+kubectl config current-context >/dev/null || exit 1
 
 TARGET="${1:-}"
 NAMESPACE="${2:-default}"

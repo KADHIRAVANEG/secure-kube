@@ -40,6 +40,7 @@ def main():
             parser.error(
                 "kubeconfig current context differs from --context; use a dedicated kubeconfig"
             )
+        os.environ["KUBE_CONTEXT"] = args.context
         from . import _probes as runner
 
         rest.insert(0, args.command)

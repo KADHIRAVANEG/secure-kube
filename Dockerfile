@@ -7,8 +7,10 @@
 # Usage:
 #   docker run --rm -it \
 #     -v /var/run/docker.sock:/var/run/docker.sock \
-#     -v $(pwd):/workspace \
-#     -w /workspace \
+#     -v "$(pwd):$(pwd)" \
+#     -w "$(pwd)" \
+#     -e KUBECONFIG="$(pwd)/demo.kubeconfig" \
+#     -e KUBE_CONTEXT=kind-securekube \
 #     ghcr.io/kadhiravaneg/secure-kube:latest \
 #     make deploy
 

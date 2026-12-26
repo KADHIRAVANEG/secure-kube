@@ -37,20 +37,35 @@ resource "null_resource" "kind_cluster" {
   provisioner "local-exec" {
     command = <<-EOT
       set -e
+      : "$${KUBECONFIG:?Set a dedicated kubeconfig}"
+      case "$KUBECONFIG" in /*) ;; *) echo 'KUBECONFIG must be absolute' >&2; exit 1 ;; esac
+      case "$KUBECONFIG" in *:*) echo 'Use a single kubeconfig file' >&2; exit 1 ;; esac
+      test "$${KUBE_CONTEXT:-}" = "kind-${var.cluster_name}"
+      if [ -s "$KUBECONFIG" ]; then
+        test "$(kubectl --kubeconfig "$KUBECONFIG" config current-context)" = "$KUBE_CONTEXT"
+      fi
       cd "${path.module}"
       if kind get clusters | grep -qx "${var.cluster_name}"; then
         echo "Cluster '${var.cluster_name}' already exists; verify its node version with make doctor"
       else
         # With kindnet disabled, nodes cannot become Ready until the next
         # resource installs Calico. Wait for node readiness only after CNI.
-        kind create cluster --name ${var.cluster_name} --config kind-config.yaml --image ${local.versions["KIND_NODE_IMAGE"]} --wait 0s
+        kind create cluster --name ${var.cluster_name} --config kind-config.yaml --image ${local.versions["KIND_NODE_IMAGE"]} --wait 0s --kubeconfig "$KUBECONFIG"
       fi
     EOT
   }
 
   provisioner "local-exec" {
     when    = destroy
-    command = "kind delete cluster --name ${self.triggers.cluster_name} || true"
+    command = <<-EOT
+      set -e
+      : "$${KUBECONFIG:?Set a dedicated kubeconfig}"
+      case "$KUBECONFIG" in /*) ;; *) echo 'KUBECONFIG must be absolute' >&2; exit 1 ;; esac
+      case "$KUBECONFIG" in *:*) echo 'Use a single kubeconfig file' >&2; exit 1 ;; esac
+      test "$${KUBE_CONTEXT:-}" = "kind-${self.triggers.cluster_name}"
+      test "$(kubectl --kubeconfig "$KUBECONFIG" config current-context)" = "$KUBE_CONTEXT"
+      kind delete cluster --name ${self.triggers.cluster_name} --kubeconfig "$KUBECONFIG"
+    EOT
   }
 }
 
@@ -69,7 +84,12 @@ resource "null_resource" "install_calico" {
   provisioner "local-exec" {
     command = <<-EOT
       set -e
-      kubectl --context kind-${var.cluster_name} apply -f https://raw.githubusercontent.com/projectcalico/calico/v${local.versions["CALICO_VERSION"]}/manifests/calico.yaml
+      : "$${KUBECONFIG:?Set a dedicated kubeconfig}"
+      case "$KUBECONFIG" in /*) ;; *) echo 'KUBECONFIG must be absolute' >&2; exit 1 ;; esac
+      case "$KUBECONFIG" in *:*) echo 'Use a single kubeconfig file' >&2; exit 1 ;; esac
+      test "$${KUBE_CONTEXT:-}" = "kind-${var.cluster_name}"
+      test "$(kubectl --kubeconfig "$KUBECONFIG" config current-context)" = "$KUBE_CONTEXT"
+      kubectl --kubeconfig "$KUBECONFIG" --context kind-${var.cluster_name} apply -f https://raw.githubusercontent.com/projectcalico/calico/v${local.versions["CALICO_VERSION"]}/manifests/calico.yaml
       # Installing CNI binaries can mark nodes Ready before calico/node has
       # finished pulling and started routing traffic. Wait for the actual CNI.
       kubectl --context kind-${var.cluster_name} -n kube-system rollout status daemonset/calico-node --timeout=600s
@@ -90,6 +110,13 @@ resource "null_resource" "wait_for_nodes_ready" {
   depends_on = [null_resource.install_calico, null_resource.kind_cluster]
 
   provisioner "local-exec" {
-    command = "kubectl --context kind-${var.cluster_name} wait --for=condition=Ready nodes --all --timeout=180s"
+    command = <<-EOT
+      set -e
+      : "$${KUBECONFIG:?Set a dedicated kubeconfig}"
+      case "$KUBECONFIG" in /*) ;; *) echo 'KUBECONFIG must be absolute' >&2; exit 1 ;; esac
+      case "$KUBECONFIG" in *:*) echo 'Use a single kubeconfig file' >&2; exit 1 ;; esac
+      test "$${KUBE_CONTEXT:-}" = "kind-${var.cluster_name}"
+      kubectl --kubeconfig "$KUBECONFIG" --context "$KUBE_CONTEXT" wait --for=condition=Ready nodes --all --timeout=180s
+    EOT
   }
 }

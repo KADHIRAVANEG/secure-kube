@@ -3,6 +3,9 @@
 # Detects the GitHub remote URL from the local git config so you don't
 # need to hardcode it anywhere — clone the repo, run make argocd, done.
 set -euo pipefail
+SECUREKUBE_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$SECUREKUBE_SCRIPT_DIR/scoped-bin:$PATH"
+kubectl config current-context >/dev/null || exit 1
 
 ARGOCD_NAMESPACE="argocd"
 GITOPS_DIR="gitops/apps"

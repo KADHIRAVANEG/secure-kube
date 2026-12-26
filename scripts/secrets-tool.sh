@@ -2,6 +2,8 @@
 # SecureKube SOPS & Age Secrets Management Utility
 # Handles key generation, secret encryption, decryption, and cluster synchronization.
 set -euo pipefail
+SECUREKUBE_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$SECUREKUBE_SCRIPT_DIR/scoped-bin:$PATH"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SOPS_CONFIG="${REPO_ROOT}/.sops.yaml"
@@ -88,6 +90,7 @@ cmd_decrypt() {
 }
 
 cmd_apply() {
+  kubectl config current-context >/dev/null || exit 1
   check_deps
   local src="${1:-}"
   export SOPS_AGE_KEY_FILE="${AGE_KEY_FILE}"
@@ -120,6 +123,7 @@ cmd_apply() {
 }
 
 cmd_sync_key() {
+  kubectl config current-context >/dev/null || exit 1
   if [ ! -f "${AGE_KEY_FILE}" ]; then
     echo "ERROR: Key file ${AGE_KEY_FILE} not found. Run 'init' first."
     exit 1

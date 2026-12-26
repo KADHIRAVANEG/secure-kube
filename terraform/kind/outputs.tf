@@ -4,6 +4,6 @@ output "cluster_name" {
 }
 
 output "kubectl_context" {
-  description = "kubectl context to use for this cluster (kind auto-registers this in ~/.kube/config)"
+  description = "kubectl context to use for this cluster (stored in the explicitly selected kubeconfig)"
   value       = "kind-${var.cluster_name}"
 }

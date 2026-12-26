@@ -5,6 +5,9 @@
 # A policy stack that only blocks bad things but also blocks good
 # things isn't done -- it's just broken in a different direction.
 set -uo pipefail
+SECUREKUBE_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$SECUREKUBE_SCRIPT_DIR/scoped-bin:$PATH"
+kubectl config current-context >/dev/null || exit 1
 
 FAILURES=0
 NAMESPACE=default

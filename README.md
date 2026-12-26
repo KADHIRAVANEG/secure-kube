@@ -34,8 +34,10 @@
 ```bash
 docker run --rm -it \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -v $(pwd):/workspace \
-  -w /workspace \
+  -v "$(pwd):$(pwd)" \
+  -w "$(pwd)" \
+  -e KUBECONFIG="$(pwd)/demo.kubeconfig" \
+  -e KUBE_CONTEXT=kind-securekube \
   ghcr.io/kadhiravaneg/secure-kube:latest \
   make deploy
 ```
@@ -181,6 +183,8 @@ Prerequisites: `terraform`, `kubectl`, `helm`, `kind`, `docker` (with your user 
 ```bash
 git clone <this-repo>
 cd securekube
+export KUBECONFIG="$(pwd)/demo.kubeconfig"
+export KUBE_CONTEXT=kind-securekube
 make deploy
 ```
 
@@ -448,3 +452,11 @@ GitHub Releases, GHCR, Docker Hub, Terraform Registry and Artifact Hub instructi
 provided `KUBECONFIG` and `KUBE_CONTEXT`. Enable enforcement deliberately on selected
 workload namespaces. See [the signature policy guide](docs/supply-chain.md).
 Pod annotations do not establish that an image is signed.
+
+## Select a cluster explicitly
+
+Before deployment, tests or cleanup, set an absolute `KUBECONFIG` and the matching
+`KUBE_CONTEXT`. For example, a separate `my-lab` uses
+`KUBE_CONTEXT=kind-my-lab` and `make cluster CLUSTER_NAME=my-lab`. Keep separate
+Terraform state for each lab. See [explicit targeting](docs/operations-guide.md#explicit-cluster-targeting).
+Offline packaging, rendering, linting and hardening need no cluster.
