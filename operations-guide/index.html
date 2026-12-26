@@ -1126,6 +1126,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#explicit-cluster-targeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit cluster targeting
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2177,6 +2188,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#explicit-cluster-targeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit cluster targeting
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2202,6 +2224,8 @@
 <hr />
 <h2 id="1-cluster-lifecycle-management">1. Cluster Lifecycle Management<a class="headerlink" href="#1-cluster-lifecycle-management" title="Permanent link">&para;</a></h2>
 <p>SecureKube orchestrates cluster deployment using Terraform and Make. All underlying operations run locally inside Docker via Kind.</p>
+<p>Before cluster operations, set an absolute <code>KUBECONFIG</code> and matching <code>KUBE_CONTEXT</code>.
+Use a separate checkout/state for each lab; see <a href="#explicit-cluster-targeting">explicit targeting</a>.</p>
 <h3 id="essential-commands">Essential Commands<a class="headerlink" href="#essential-commands" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2608,6 +2632,30 @@
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>terraform<span class="w"> </span>init
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>terraform<span class="w"> </span>apply<span class="w"> </span>-var<span class="o">=</span><span class="s2">"cluster_name=prod-securekube"</span>
 </span></code></pre></div>
+<h2 id="explicit-cluster-targeting">Explicit cluster targeting<a class="headerlink" href="#explicit-cluster-targeting" title="Permanent link">&para;</a></h2>
+<p>Cluster operations now require both settings. Use a dedicated file and the exact
+context stored in that file:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span>/absolute/path/to/my-lab.kubeconfig
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBE_CONTEXT</span><span class="o">=</span>kind-my-lab
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>make<span class="w"> </span>policies
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>make<span class="w"> </span><span class="nb">test</span>
+</span></code></pre></div>
+<p>For a new local cluster, choose a new name and a new kubeconfig path:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span>/absolute/path/to/new-lab.kubeconfig
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBE_CONTEXT</span><span class="o">=</span>kind-new-lab
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>make<span class="w"> </span>cluster<span class="w"> </span><span class="nv">CLUSTER_NAME</span><span class="o">=</span>new-lab
+</span></code></pre></div>
+<p>Creation writes only that kubeconfig. An existing nonempty file must already select
+the expected context. Deployment, cleanup and tests reject a missing target,
+conflicting command override, or mismatched current context. The commands pass the
+selected file and context explicitly and never switch your default context.
+<code>make destroy CLUSTER_NAME=new-lab</code> requires the same target settings. Terraform
+state must also belong to that lab: use separate state/checkouts for separate labs.</p>
+<p>Offline commands such as lint, chart rendering, manifest hardening and offline
+policy tests do not require a cluster. Registry signing/verification and local
+secret encryption also remain independent of kubeconfig. Direct probe scripts
+require these environment settings; the installed <code>securekube</code> CLI continues to
+accept <code>--kubeconfig</code> and <code>--context</code> explicitly.</p>
 
 
 

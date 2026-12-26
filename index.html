@@ -1207,10 +1207,14 @@
   <div><h2 id="start-title">Local setup.</h2><p>Clone the repository and provision the lab with Make. Keep the configuration, policies, and test scripts open while you explore.</p><a class="sk-text-link" href="operations-guide/">Prerequisites & operations guide <span aria-hidden="true">↗</span></a><p class="sk-prerequisites">Requires Docker, kind, Terraform, kubectl, Helm, and Python 3.11+. Deployment time depends on your machine and image downloads.</p></div>
   <div class="sk-command-area"><div class="sk-command-heading"><span>Local setup</span><button type="button" class="sk-copy" data-copy-target="setup-command" hidden>Copy commands</button><span class="sk-copy-status" aria-live="polite"></span></div><pre id="setup-block"><code id="setup-command">git clone https://github.com/KADHIRAVANEG/secure-kube.git
 cd secure-kube
+export KUBECONFIG="$(pwd)/demo.kubeconfig"
+export KUBE_CONTEXT=kind-securekube
 make deploy</code></pre><div class="sk-command-note"><code>make test-offline</code><span>Check policies without a running cluster.</span></div></div>
   <details class="sk-docker-option"><summary>Use the bundled Docker tooling instead</summary><p>The tooling image includes the deployment CLIs. Docker and access to its daemon are still required. Mounting the Docker socket gives the container control of the host's Docker daemon.</p><pre id="docker-block"><code>docker run --rm -it \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -v "$(pwd):/workspace" -w /workspace \
+  -v "$(pwd):$(pwd)" -w "$(pwd)" \
+  -e KUBECONFIG="$(pwd)/demo.kubeconfig" \
+  -e KUBE_CONTEXT=kind-securekube \
   ghcr.io/kadhiravaneg/secure-kube:latest make deploy</code></pre></details>
 </div></section>
 
