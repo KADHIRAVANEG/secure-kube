@@ -1069,6 +1069,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#release-rehearsal-30-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release rehearsal — 30 December 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1317,6 +1328,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#release-rehearsal-30-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release rehearsal — 30 December 2026
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1393,7 +1415,11 @@ module publishing UI. Registry module versions must use supported semantic versi
 tags; use a stable tag for the initial public listing. Cloud exports inherit
 provider configuration from callers. EKS/GKE live deployments remain unverified;
 validation does not prove production readiness. The kind export uses local-exec,
-needs Docker/kind/kubectl and can delete its managed cluster on replacement/destroy.</p>
+needs Docker/kind/kubectl and can delete its managed cluster on replacement/destroy.
+Use the reviewed tool versions in <code>versions.env</code> for a live kind rehearsal. In
+particular, kind v0.27 cannot bootstrap the pinned Kubernetes 1.37 node image;
+kind v0.33 works. Give each rehearsal a unique cluster name, a dedicated absolute
+<code>KUBECONFIG</code>, matching <code>KUBE_CONTEXT</code>, and a separate Terraform state directory.</p>
 <h2 id="artifact-hub">Artifact Hub<a class="headerlink" href="#artifact-hub" title="Permanent link">&para;</a></h2>
 <p>Register the GHCR container repository with Artifact Hub; it indexes artifacts
 hosted elsewhere. Container labels include documentation and a README URL.
@@ -1423,6 +1449,25 @@ remote uploads, signatures and index discovery require verification after releas
 <p>No PyPI upload, Terraform Registry registration, Artifact Hub registration or
 public image/release upload was performed during preparation. Local validation
 artifacts and logs are under <code>~/.cache/securekube-publishing/</code>.</p>
+<h2 id="release-rehearsal-30-december-2026">Release rehearsal — 30 December 2026<a class="headerlink" href="#release-rehearsal-30-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The <code>b8f8385</code> branch workflows passed CI, package validation, documentation
+  deployment and image build. GitHub Release creation was skipped on the branch;
+  PyPI upload was skipped because <code>PUBLISH_PYPI</code> is not enabled.</li>
+<li>All five local release archives passed <code>sha256sum -c</code>. The wheel and source
+  archive installed in separate clean environments, reported <code>1.7.0rc1</code>, and
+  produced identical hardened output for the eight-resource fixture. The CLI
+  rejected a wrong context against the lab kubeconfig. All 81 tests passed.</li>
+<li>The exported kind module passed <code>terraform init</code> and <code>validate</code>, then created
+  a dedicated three-node Kubernetes 1.37 cluster with the pinned kind v0.33.
+  All nodes became Ready. Terraform destroyed all three managed resources and
+  removed the lab cluster; pre-existing kind clusters remained listed.</li>
+<li>The public <code>latest</code> image still identifies as version 1.6.0. Use the image
+  for the exact commit (<code>main-b8f8385</code>) when validating this candidate; the
+  <code>latest</code> tag is not evidence of the 1.7 release. The exact-commit GHCR image
+  reported <code>1.7.0rc1</code>, produced the same hardened fixture as both Python
+  archives, and rejected a probe without a kubeconfig.</li>
+</ul>
 
 
 
