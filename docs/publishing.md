@@ -52,6 +52,10 @@ tags; use a stable tag for the initial public listing. Cloud exports inherit
 provider configuration from callers. EKS/GKE live deployments remain unverified;
 validation does not prove production readiness. The kind export uses local-exec,
 needs Docker/kind/kubectl and can delete its managed cluster on replacement/destroy.
+Use the reviewed tool versions in `versions.env` for a live kind rehearsal. In
+particular, kind v0.27 cannot bootstrap the pinned Kubernetes 1.37 node image;
+kind v0.33 works. Give each rehearsal a unique cluster name, a dedicated absolute
+`KUBECONFIG`, matching `KUBE_CONTEXT`, and a separate Terraform state directory.
 
 ## Artifact Hub
 
@@ -86,3 +90,22 @@ remote uploads, signatures and index discovery require verification after releas
 No PyPI upload, Terraform Registry registration, Artifact Hub registration or
 public image/release upload was performed during preparation. Local validation
 artifacts and logs are under `~/.cache/securekube-publishing/`.
+
+## Release rehearsal — 30 December 2026
+
+- The `b8f8385` branch workflows passed CI, package validation, documentation
+  deployment and image build. GitHub Release creation was skipped on the branch;
+  PyPI upload was skipped because `PUBLISH_PYPI` is not enabled.
+- All five local release archives passed `sha256sum -c`. The wheel and source
+  archive installed in separate clean environments, reported `1.7.0rc1`, and
+  produced identical hardened output for the eight-resource fixture. The CLI
+  rejected a wrong context against the lab kubeconfig. All 81 tests passed.
+- The exported kind module passed `terraform init` and `validate`, then created
+  a dedicated three-node Kubernetes 1.37 cluster with the pinned kind v0.33.
+  All nodes became Ready. Terraform destroyed all three managed resources and
+  removed the lab cluster; pre-existing kind clusters remained listed.
+- The public `latest` image still identifies as version 1.6.0. Use the image
+  for the exact commit (`main-b8f8385`) when validating this candidate; the
+  `latest` tag is not evidence of the 1.7 release. The exact-commit GHCR image
+  reported `1.7.0rc1`, produced the same hardened fixture as both Python
+  archives, and rejected a probe without a kubeconfig.
