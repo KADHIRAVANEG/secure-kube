@@ -29,7 +29,7 @@ COPY scripts/install-tools.sh /build/scripts/install-tools.sh
 RUN /build/scripts/install-tools.sh /tools
 
 # Build the same installable CLI distributed through PyPI.
-FROM python:3.13-slim AS python-package
+FROM python:3.15-slim AS python-package
 WORKDIR /build
 COPY pyproject.toml LICENSE ./
 COPY src ./src
